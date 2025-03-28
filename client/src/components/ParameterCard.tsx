@@ -47,26 +47,35 @@ const ParameterCard: React.FC<ParameterCardProps> = ({ parameter, onClick }) => 
   
   return (
     <div 
-      className="parameter-card bg-surface rounded-lg shadow p-3"
+      className="health-parameter-card p-3.5 cursor-pointer transition-all duration-300 border-l-4"
       onClick={onClick}
+      style={{ borderLeftColor: parameter.color }}
     >
-      <div className="flex justify-between items-center mb-1">
-        <h3 className="text-sm font-medium">{parameter.name}</h3>
-        <div className={`dot ${statusColor}`}></div>
+      <div className="flex justify-between items-center mb-1.5">
+        <h3 className="text-sm font-semibold text-white">{parameter.name}</h3>
+        <div className={`w-2.5 h-2.5 rounded-full ${
+          parameter.status === 'normal' 
+            ? 'bg-green-400' 
+            : parameter.status === 'alert' 
+              ? 'bg-yellow-400' 
+              : 'bg-red-500'
+        } animate-pulse`}></div>
       </div>
       <div className="flex items-baseline">
-        <span className="text-2xl font-bold">{displayValue}</span>
-        <span className="text-xs text-gray-500 ml-1">{parameter.unit}</span>
+        <span className="text-2xl font-bold text-white">{displayValue}</span>
+        <span className="text-xs text-gray-300 ml-1.5">{parameter.unit}</span>
       </div>
-      <div className="w-full h-10 mt-1">
+      <div className="w-full h-12 mt-2 opacity-70 hover:opacity-100 transition-opacity">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={chartData}>
             <Line 
               type="monotone" 
               dataKey="value" 
               stroke={parameter.color} 
-              strokeWidth={1.5} 
+              strokeWidth={2} 
               dot={false} 
+              isAnimationActive={true}
+              animationDuration={800}
             />
           </LineChart>
         </ResponsiveContainer>

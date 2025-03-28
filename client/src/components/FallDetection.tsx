@@ -116,99 +116,79 @@ export function FallDetection({ onConfirm }: FallDetectionProps) {
     setFallData(null);
   };
   
-  // Se não houver alerta de queda, mostrar informações sobre a posição corporal atual
+  // Se não houver alerta de queda, não mostrar nada
   if (!showFallAlert) {
-    return (
-      <Card className="mb-4">
-        <CardHeader className="pb-2">
-          <CardTitle className="text-lg flex items-center">
-            <Activity className="mr-2 h-5 w-5" />
-            Monitoramento de Postura e Movimento
-          </CardTitle>
-          <CardDescription>
-            Dados do acelerômetro e giroscópio
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-2">
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium">Posição Atual:</span>
-              <span className="text-sm">{BodyPosition.STANDING}</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium">Movimento:</span>
-              <span className="text-sm">Caminhando</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium">Tempo na Posição:</span>
-              <span className="text-sm">15 minutos</span>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    );
+    return null; // Não mostramos aqui porque agora o MotionDisplay está integrado no componente Home
   }
   
-  // Exibir alerta de queda
+  // Exibir alerta de queda com efeito glassmorfismo
   return (
-    <Card className="mb-4 border-2 border-red-500 animate-pulse">
-      <CardHeader className="pb-2 bg-red-50 dark:bg-red-900/20">
-        <CardTitle className="text-lg flex items-center text-red-600 dark:text-red-400">
-          <AlertOctagon className="mr-2 h-5 w-5" />
-          Alerta de Queda Detectada!
-        </CardTitle>
-        <CardDescription>
-          {fallData ? `Detectada em ${fallData.timestamp.toLocaleTimeString()}` : 'Verificando...'}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="pt-4">
-        <div className="space-y-3">
-          <div className="flex justify-between items-center">
-            <span className="text-sm font-medium">Posição:</span>
-            <span className="text-sm">{fallData?.position || 'Desconhecido'}</span>
-          </div>
-          <div className="flex justify-between items-center">
-            <span className="text-sm font-medium">Tempo de Imobilidade:</span>
-            <span className="text-sm">{fallData?.immobilityTime || 0} segundos</span>
-          </div>
-          <div className="flex justify-between items-center">
-            <span className="text-sm font-medium">Frequência Cardíaca:</span>
-            <span className="text-sm">{fallData?.heartRate || '?'} bpm</span>
-          </div>
-          <div className="flex justify-between items-center">
-            <span className="text-sm font-medium">Oxigenação:</span>
-            <span className="text-sm">{fallData?.oxygen || '?'}%</span>
-          </div>
-          
-          <div className="mt-4 p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-md">
-            <div className="flex items-start">
-              <AlertTriangle className="h-5 w-5 mr-2 text-yellow-600 dark:text-yellow-400 flex-shrink-0 mt-0.5" />
-              <p className="text-sm text-yellow-800 dark:text-yellow-200">
-                Você sofreu uma queda? Se não responder em 30 segundos, uma notificação 
-                de emergência será enviada ao seu contato.
+    <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/60 backdrop-blur-sm">
+      <div className="glass-card max-w-sm w-full mx-auto border-2 border-red-500/50 shadow-[0_0_30px_rgba(255,0,0,0.25)] animate-pulse p-1">
+        <div className="bg-gradient-to-br from-red-900/80 to-red-950/80 rounded-lg overflow-hidden">
+          <div className="p-5 flex items-center border-b border-red-500/30">
+            <div className="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center mr-4">
+              <AlertOctagon className="h-7 w-7 text-red-400" />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-white flex items-center">
+                Alerta de Queda!
+              </h3>
+              <p className="text-red-200 text-sm">
+                {fallData ? `Detectada em ${fallData.timestamp.toLocaleTimeString()}` : 'Verificando...'}
               </p>
             </div>
           </div>
+          
+          <div className="p-5">
+            <div className="space-y-3.5 mb-6">
+              <div className="flex justify-between items-center bg-black/20 p-2.5 rounded-md border border-white/10">
+                <span className="text-sm font-medium text-white">Posição:</span>
+                <span className="text-sm text-red-200 font-medium">{fallData?.position || 'Desconhecido'}</span>
+              </div>
+              <div className="flex justify-between items-center bg-black/20 p-2.5 rounded-md border border-white/10">
+                <span className="text-sm font-medium text-white">Imobilidade:</span>
+                <span className="text-sm text-red-200 font-medium">{fallData?.immobilityTime || 0} segundos</span>
+              </div>
+              <div className="flex justify-between items-center bg-black/20 p-2.5 rounded-md border border-white/10">
+                <span className="text-sm font-medium text-white">Freq. Cardíaca:</span>
+                <span className="text-sm text-red-200 font-medium">{fallData?.heartRate || '?'} bpm</span>
+              </div>
+              <div className="flex justify-between items-center bg-black/20 p-2.5 rounded-md border border-white/10">
+                <span className="text-sm font-medium text-white">Oxigenação:</span>
+                <span className="text-sm text-red-200 font-medium">{fallData?.oxygen || '?'}%</span>
+              </div>
+            </div>
+            
+            <div className="bg-yellow-800/30 border border-yellow-500/30 rounded-lg p-4 mb-5">
+              <div className="flex items-start">
+                <AlertTriangle className="h-6 w-6 mr-3 text-yellow-400 flex-shrink-0 mt-0.5" />
+                <p className="text-sm text-yellow-200 leading-tight">
+                  Você sofreu uma queda? Se não responder em <span className="font-bold text-yellow-300">30 segundos</span>, 
+                  uma notificação de emergência será enviada aos seus contatos.
+                </p>
+              </div>
+            </div>
+            
+            <div className="grid grid-cols-2 gap-4 mt-6">
+              <button 
+                className="btn-glass flex items-center justify-center py-3 px-4 rounded-lg border border-green-500/30 bg-green-500/20 text-green-400 hover:bg-green-500/30"
+                onClick={() => handleConfirm(false)}
+              >
+                <Check className="mr-2 h-5 w-5" />
+                Estou bem
+              </button>
+              <button 
+                className="btn-glass flex items-center justify-center py-3 px-4 rounded-lg border border-red-500/30 bg-red-500/20 text-red-300 hover:bg-red-500/30"
+                onClick={() => handleConfirm(true)}
+              >
+                <X className="mr-2 h-5 w-5" />
+                Preciso de ajuda
+              </button>
+            </div>
+          </div>
         </div>
-      </CardContent>
-      <CardFooter className="flex justify-between gap-2">
-        <Button 
-          variant="outline" 
-          className="flex-1 border-green-500 text-green-600 hover:bg-green-50 hover:text-green-700"
-          onClick={() => handleConfirm(false)}
-        >
-          <Check className="mr-2 h-4 w-4" />
-          Estou bem
-        </Button>
-        <Button 
-          variant="destructive" 
-          className="flex-1"
-          onClick={() => handleConfirm(true)}
-        >
-          <X className="mr-2 h-4 w-4" />
-          Preciso de ajuda
-        </Button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   );
 }

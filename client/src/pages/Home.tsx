@@ -65,107 +65,136 @@ const Home: React.FC = () => {
   };
   
   return (
-    <main className="flex-1 p-4 overflow-auto pb-20">
-      <ConnectionStatus />
-      
-      {/* Primary Parameter Display */}
-      {primaryParameter && <PrimaryParameter parameter={primaryParameter} />}
-      
-      {/* Secondary Parameters Grid */}
-      <h2 className="font-semibold mb-2">Outros Parâmetros</h2>
-      <div className="grid grid-cols-2 gap-3 mb-4">
-        {secondaryParameters.map(param => (
-          <ParameterCard 
-            key={param.id} 
-            parameter={param}
-            onClick={() => handleParameterClick(param.id)}
-          />
-        ))}
-      </div>
-      
-      {/* Fall Detection Alert Box (will only appear when fall is detected) */}
-      <FallDetection onConfirm={(confirmed) => {
-        console.log(confirmed ? 'Usuário confirmou queda - enviando alerta' : 'Falso alarme confirmado pelo usuário');
-      }} />
-      
-      {/* Motion and Position Monitoring */}
-      <h2 className="font-semibold mt-4 mb-2">Monitoramento de Movimento</h2>
-      <MotionDisplay />
-      
-      {/* Daily Summary */}
-      <h2 className="font-semibold mt-4 mb-2">Resumo Diário</h2>
-      <DailySummary />
-      
-      {/* Action Buttons */}
-      <div className="grid grid-cols-2 gap-3 mt-4">
-        <button 
-          className="bg-primary hover:bg-yellow-500 text-secondary font-medium py-3 px-4 rounded-lg flex items-center justify-center transition-colors"
-          onClick={handleScan}
-        >
-          <span className="material-icons mr-2">sync</span>
-          Escanear Agora
-        </button>
-        <button 
-          className="bg-secondary hover:bg-gray-800 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center transition-colors"
-          onClick={() => setShowEventModal(true)}
-        >
-          <span className="material-icons mr-2">add_circle</span>
-          Registrar Evento
-        </button>
+    <main className="flex-1 p-4 overflow-auto pb-20 relative">
+      <div className="max-w-md mx-auto">
+        <ConnectionStatus />
+        
+        {/* Primary Parameter Display */}
+        <div className="mt-2 mb-4">
+          {primaryParameter && <PrimaryParameter parameter={primaryParameter} />}
+        </div>
+        
+        {/* Secondary Parameters Grid */}
+        <div className="glass-card p-5 mb-6 backdrop-blur-md">
+          <h2 className="font-bold text-lg mb-3 text-white flex items-center">
+            <span className="material-icons text-yellow-300 mr-2">monitor_heart</span>
+            Outros Parâmetros
+          </h2>
+          <div className="grid grid-cols-2 gap-3">
+            {secondaryParameters.map(param => (
+              <ParameterCard 
+                key={param.id} 
+                parameter={param}
+                onClick={() => handleParameterClick(param.id)}
+              />
+            ))}
+          </div>
+        </div>
+        
+        {/* Fall Detection Alert Box (will only appear when fall is detected) */}
+        <FallDetection onConfirm={(confirmed) => {
+          console.log(confirmed ? 'Usuário confirmou queda - enviando alerta' : 'Falso alarme confirmado pelo usuário');
+        }} />
+        
+        {/* Motion and Position Monitoring */}
+        <div className="glass-card p-5 mb-6 backdrop-blur-md">
+          <h2 className="font-bold text-lg mb-3 text-white flex items-center">
+            <span className="material-icons text-yellow-300 mr-2">direction_walk</span>
+            Monitoramento de Movimento
+          </h2>
+          <MotionDisplay />
+        </div>
+        
+        {/* Daily Summary */}
+        <div className="glass-card p-5 mb-6 backdrop-blur-md">
+          <h2 className="font-bold text-lg mb-3 text-white flex items-center">
+            <span className="material-icons text-yellow-300 mr-2">summarize</span>
+            Resumo Diário
+          </h2>
+          <DailySummary />
+        </div>
+        
+        {/* Action Buttons */}
+        <div className="grid grid-cols-2 gap-4 mt-6">
+          <button 
+            className="btn-glass-primary flex items-center justify-center rounded-xl py-3.5 px-4 shadow-lg"
+            onClick={handleScan}
+          >
+            <span className="material-icons mr-2">sync</span>
+            Escanear Agora
+          </button>
+          <button 
+            className="btn-glass flex items-center justify-center rounded-xl py-3.5 px-4 shadow-lg"
+            onClick={() => setShowEventModal(true)}
+          >
+            <span className="material-icons mr-2">add_circle</span>
+            Registrar Evento
+          </button>
+        </div>
       </div>
       
       {/* Event Registration Modal */}
       <Dialog open={showEventModal} onOpenChange={setShowEventModal}>
-        <DialogContent>
-          <DialogTitle>Registrar Evento</DialogTitle>
-          <DialogDescription>
+        <DialogContent className="glass-card border-2 border-yellow-400/20 backdrop-blur-xl bg-opacity-90 bg-[#001A3A] text-white shadow-xl">
+          <DialogTitle className="text-xl font-bold text-yellow-300">Registrar Evento</DialogTitle>
+          <DialogDescription className="text-white/70">
             Informe os detalhes do evento que deseja registrar.
           </DialogDescription>
           
-          <div className="space-y-4 py-2">
+          <div className="space-y-4 py-3">
             <div>
-              <Label htmlFor="event-type">Tipo de Evento</Label>
+              <Label htmlFor="event-type" className="text-white font-medium">Tipo de Evento</Label>
               <select 
                 id="event-type"
-                className="w-full rounded-md border border-input bg-background px-3 py-2"
+                className="w-full mt-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-white backdrop-blur-sm focus:border-yellow-400/50 focus:ring-0 focus:outline-none transition-colors"
                 value={eventType}
                 onChange={(e) => setEventType(e.target.value)}
               >
-                <option value="">Selecione um tipo</option>
-                <option value="refeicao">Refeição</option>
-                <option value="insulina">Insulina</option>
-                <option value="exercicio">Exercício</option>
-                <option value="medicacao">Medicação</option>
-                <option value="outro">Outro</option>
+                <option value="" className="bg-[#001A3A] text-white">Selecione um tipo</option>
+                <option value="refeicao" className="bg-[#001A3A] text-white">Refeição</option>
+                <option value="insulina" className="bg-[#001A3A] text-white">Insulina</option>
+                <option value="exercicio" className="bg-[#001A3A] text-white">Exercício</option>
+                <option value="medicacao" className="bg-[#001A3A] text-white">Medicação</option>
+                <option value="outro" className="bg-[#001A3A] text-white">Outro</option>
               </select>
             </div>
             
             <div>
-              <Label htmlFor="event-value">Valor (opcional)</Label>
+              <Label htmlFor="event-value" className="text-white font-medium">Valor (opcional)</Label>
               <Input 
                 id="event-value"
                 placeholder="Ex: 15g de carboidratos"
                 value={eventValue}
                 onChange={(e) => setEventValue(e.target.value)}
+                className="mt-1.5 bg-white/5 border-white/10 text-white placeholder-white/40 focus:border-yellow-400/50 focus:ring-0 focus:outline-none"
               />
             </div>
             
             <div>
-              <Label htmlFor="event-notes">Observações (opcional)</Label>
+              <Label htmlFor="event-notes" className="text-white font-medium">Observações (opcional)</Label>
               <Textarea 
                 id="event-notes"
                 placeholder="Observações adicionais sobre o evento"
                 value={eventNotes}
                 onChange={(e) => setEventNotes(e.target.value)}
+                className="mt-1.5 bg-white/5 border-white/10 text-white placeholder-white/40 focus:border-yellow-400/50 focus:ring-0 focus:outline-none resize-none h-24"
               />
             </div>
           </div>
           
-          <DialogFooter>
+          <DialogFooter className="mt-2">
             <DialogClose asChild>
-              <Button variant="outline">Cancelar</Button>
+              <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 hover:text-white">
+                Cancelar
+              </Button>
             </DialogClose>
-            <Button onClick={handleRegisterEvent} disabled={!eventType}>Registrar</Button>
+            <Button 
+              onClick={handleRegisterEvent} 
+              disabled={!eventType}
+              className="bg-yellow-400/20 text-yellow-300 hover:bg-yellow-400/30 border border-yellow-400/30"
+            >
+              Registrar
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

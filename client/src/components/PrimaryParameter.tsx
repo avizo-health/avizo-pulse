@@ -50,20 +50,37 @@ const PrimaryParameter: React.FC<PrimaryParameterProps> = ({ parameter }) => {
   const normalizedValue = parameter.value ? Math.max(parameter.minValue, Math.min(parameter.maxValue, parameter.value)) : parameter.minValue;
   
   return (
-    <div className="bg-surface rounded-xl shadow p-4 mb-4">
-      <div className="flex justify-between items-center mb-2">
-        <h2 className="font-semibold">{parameter.name}</h2>
-        <div className="flex items-center">
-          <span className="reading-dot bg-primary mr-1"></span>
-          <span className="text-xs text-gray-500">Atualizado há 1 min</span>
+    <div className="primary-parameter-card p-5 mb-5 backdrop-blur-md">
+      <div className="flex justify-between items-center mb-3">
+        <h2 className="font-bold text-lg text-white flex items-center">
+          <span className="material-icons text-yellow-300 mr-2">
+            {parameter.id === 'glucose' ? 'bloodtype' : 
+             parameter.id === 'heartRate' ? 'favorite' :
+             parameter.id === 'oxygen' ? 'air' :
+             parameter.id === 'temperature' ? 'thermostat' :
+             parameter.id === 'bloodPressure' ? 'show_chart' : 'monitor_heart'}
+          </span>
+          {parameter.name}
+        </h2>
+        <div className="flex items-center bg-black/20 rounded-full px-2.5 py-1 border border-white/10">
+          <span className="w-2 h-2 rounded-full bg-yellow-300 animate-pulse mr-1.5"></span>
+          <span className="text-xs text-white/70">Atualizado há 1 min</span>
         </div>
       </div>
 
       <div className="flex items-center justify-between">
         <div className="text-center">
-          <div className="text-4xl font-bold">{parameter.value !== null ? Math.round(parameter.value) : '--'}</div>
-          <div className="text-sm text-gray-500">{parameter.unit}</div>
-          <div className={`mt-1 text-sm font-medium px-2 py-0.5 rounded-full inline-block ${statusToColorClass(parameter.status)}`}>
+          <div className="text-5xl font-extrabold text-white tracking-wide">
+            {parameter.value !== null ? Math.round(parameter.value) : '--'}
+          </div>
+          <div className="text-sm text-white/60 mt-1">{parameter.unit}</div>
+          <div className={`mt-2 text-sm font-semibold px-3 py-1 rounded-full inline-block ${
+            parameter.status === 'normal' 
+              ? 'bg-green-500/30 text-green-300 border border-green-400/30' 
+              : parameter.status === 'alert' 
+                ? 'bg-yellow-500/30 text-yellow-300 border border-yellow-400/30' 
+                : 'bg-red-500/30 text-red-300 border border-red-400/30'
+          }`}>
             {statusToLabel(parameter.status)}
           </div>
         </div>
@@ -73,26 +90,29 @@ const PrimaryParameter: React.FC<PrimaryParameterProps> = ({ parameter }) => {
           min={parameter.minValue}
           max={parameter.maxValue}
           color={parameter.color}
+          size={94}
+          strokeWidth={8}
         >
-          <div className="flex items-center">
-            <span className="material-icons text-primary text-sm">
+          <div className="flex items-center justify-center">
+            <span className="material-icons text-yellow-300 text-base">
               {parameter.trend && parameter.trend > 0 ? 'arrow_upward' : parameter.trend && parameter.trend < 0 ? 'arrow_downward' : 'remove'}
             </span>
-            <span className="text-sm">{parameter.trend ? (parameter.trend > 0 ? `+${parameter.trend}` : parameter.trend) : '0'}</span>
+            <span className="text-base text-white ml-0.5">{parameter.trend ? (parameter.trend > 0 ? `+${parameter.trend}` : parameter.trend) : '0'}</span>
           </div>
-          <div className="text-xs text-gray-500">Tendência</div>
+          <div className="text-xs text-white/60 mt-1">Tendência</div>
         </CircularProgress>
       </div>
 
       {/* Chart */}
-      <div className="chart-container mt-4">
-        <ResponsiveContainer width="100%" height="100%">
+      <div className="chart-container mt-5 bg-white/5 rounded-lg p-3 border border-white/10 backdrop-blur-sm">
+        <ResponsiveContainer width="100%" height={120}>
           <LineChart data={chartData}>
             <XAxis 
               dataKey="time" 
               axisLine={false}
               tickLine={false}
               tick={{fontSize: 10, fill: '#94A3B8'}}
+              height={20}
             />
             <YAxis 
               domain={[parameter.minValue * 0.8, parameter.maxValue * 1.2]} 
@@ -101,22 +121,30 @@ const PrimaryParameter: React.FC<PrimaryParameterProps> = ({ parameter }) => {
             <Tooltip 
               formatter={(value) => [`${value} ${parameter.unit}`, parameter.name]}
               labelFormatter={(label) => `Horário: ${label}`}
+              contentStyle={{ 
+                backgroundColor: 'rgba(0, 20, 50, 0.85)', 
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                borderRadius: '8px', 
+                color: 'white' 
+              }}
             />
-            <ReferenceLine y={parameter.minValue} stroke="#E2E8F0" strokeDasharray="4" />
-            <ReferenceLine y={parameter.maxValue} stroke="#E2E8F0" strokeDasharray="4" />
+            <ReferenceLine y={parameter.minValue} stroke="rgba(255, 255, 255, 0.1)" strokeDasharray="4" />
+            <ReferenceLine y={parameter.maxValue} stroke="rgba(255, 255, 255, 0.1)" strokeDasharray="4" />
             <Line 
               type="monotone" 
               dataKey="value" 
               stroke={parameter.color} 
-              strokeWidth={2} 
+              strokeWidth={2.5} 
               dot={false} 
-              activeDot={{ r: 6 }} 
+              activeDot={{ r: 6, stroke: 'rgba(255, 255, 255, 0.5)', strokeWidth: 2 }}
+              isAnimationActive={true}
+              animationDuration={1000} 
             />
           </LineChart>
         </ResponsiveContainer>
         
         {/* Time labels for X-axis */}
-        <div className="flex justify-between text-xs text-gray-500 mt-1">
+        <div className="flex justify-between text-xs text-gray-400 mt-2 px-2">
           {chartData.length >= 5 ? (
             <>
               <span>{chartData[0]?.time || '10:00'}</span>
@@ -138,18 +166,18 @@ const PrimaryParameter: React.FC<PrimaryParameterProps> = ({ parameter }) => {
       </div>
 
       {/* Range Legend */}
-      <div className="flex justify-between text-xs mt-2">
-        <div>
-          <span className="reading-dot bg-critical mr-1"></span>
-          <span>Baixo: &lt;{parameter.minValue}</span>
+      <div className="flex justify-between text-xs mt-3 bg-black/10 p-2 rounded-md border border-white/5">
+        <div className="flex items-center">
+          <span className="w-2.5 h-2.5 rounded-full bg-red-500 mr-1.5"></span>
+          <span className="text-white/70">Baixo: &lt;{parameter.minValue}</span>
         </div>
-        <div>
-          <span className="reading-dot bg-success mr-1"></span>
-          <span>Ideal: {parameter.minValue}-{parameter.maxValue}</span>
+        <div className="flex items-center">
+          <span className="w-2.5 h-2.5 rounded-full bg-green-500 mr-1.5"></span>
+          <span className="text-white/70">Ideal: {parameter.minValue}-{parameter.maxValue}</span>
         </div>
-        <div>
-          <span className="reading-dot bg-critical mr-1"></span>
-          <span>Alto: &gt;{parameter.maxValue}</span>
+        <div className="flex items-center">
+          <span className="w-2.5 h-2.5 rounded-full bg-red-500 mr-1.5"></span>
+          <span className="text-white/70">Alto: &gt;{parameter.maxValue}</span>
         </div>
       </div>
     </div>

@@ -22,6 +22,22 @@ export const readings = pgTable("readings", {
   diastolic: integer("diastolic"),
   movement: text("movement"),
   timestamp: timestamp("timestamp").defaultNow(),
+  // Accelerometer data
+  accel_x: real("accel_x"),
+  accel_y: real("accel_y"),
+  accel_z: real("accel_z"),
+  // Gyroscope data
+  gyro_x: real("gyro_x"),
+  gyro_y: real("gyro_y"),
+  gyro_z: real("gyro_z"),
+  // User data
+  user_height: integer("user_height"),
+  // Body position
+  body_position: text("body_position"),
+  // Fall detection data
+  fall_detected: boolean("fall_detected").default(false),
+  fall_timestamp: timestamp("fall_timestamp"),
+  immobility_time: integer("immobility_time"),
 });
 
 export const alerts = pgTable("alerts", {

@@ -13,7 +13,7 @@ import BottomNavigation from "@/components/BottomNavigation";
 import Header from "@/components/Header";
 import AlertNotification from "@/components/AlertNotification";
 import FirstTimeTutorial from "@/components/FirstTimeTutorial";
-import { useData } from "./context/DataContext";
+import { DataProvider } from "./context/DataContext";
 
 function Router() {
   const [currentRoute, setCurrentRoute] = useState("/");
@@ -39,10 +39,12 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <Router />
-      <Toaster />
-      <AlertNotification />
-      <FirstTimeTutorial />
+      <DataProvider>
+        <Router />
+        <Toaster />
+        <AlertNotification />
+        <FirstTimeTutorial />
+      </DataProvider>
     </QueryClientProvider>
   );
 }

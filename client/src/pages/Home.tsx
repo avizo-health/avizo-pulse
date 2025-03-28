@@ -3,12 +3,15 @@ import ConnectionStatus from '@/components/ConnectionStatus';
 import PrimaryParameter from '@/components/PrimaryParameter';
 import ParameterCard from '@/components/ParameterCard';
 import DailySummary from '@/components/DailySummary';
+import { FallDetection } from '@/components/FallDetection';
+import { MotionDisplay } from '@/components/MotionDisplay';
 import { useData } from '@/context/DataContext';
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const Home: React.FC = () => {
   const [showEventModal, setShowEventModal] = useState(false);
@@ -80,11 +83,21 @@ const Home: React.FC = () => {
         ))}
       </div>
       
+      {/* Fall Detection Alert Box (will only appear when fall is detected) */}
+      <FallDetection onConfirm={(confirmed) => {
+        console.log(confirmed ? 'Usuário confirmou queda - enviando alerta' : 'Falso alarme confirmado pelo usuário');
+      }} />
+      
+      {/* Motion and Position Monitoring */}
+      <h2 className="font-semibold mt-4 mb-2">Monitoramento de Movimento</h2>
+      <MotionDisplay />
+      
       {/* Daily Summary */}
+      <h2 className="font-semibold mt-4 mb-2">Resumo Diário</h2>
       <DailySummary />
       
       {/* Action Buttons */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 mt-4">
         <button 
           className="bg-primary hover:bg-yellow-500 text-secondary font-medium py-3 px-4 rounded-lg flex items-center justify-center transition-colors"
           onClick={handleScan}

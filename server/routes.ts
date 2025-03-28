@@ -4,6 +4,44 @@ import { storage } from "./storage";
 import { WebSocketServer } from "ws";
 import { WebSocket } from "ws";
 
+import { BodyPosition } from "../client/src/lib/types";
+
+// Function to determine body position based on accelerometer and gyroscope data
+function calculateBodyPosition(accelX: number, accelY: number, accelZ: number, userHeight: number): BodyPosition {
+  // Calculate arm inclination angle
+  // Simplified algorithm: We're using the acceleration on Y-axis to determine inclination
+  // In reality, we would use atan2(accelY, sqrt(accelX^2 + accelZ^2)) for better accuracy
+  const angle = Math.abs(Math.atan2(accelY, Math.sqrt(accelX * accelX + accelZ * accelZ)) * (180 / Math.PI));
+  
+  // Classify position based on angle
+  if (angle <= 30) {
+    return BodyPosition.STANDING;
+  } else if (angle <= 65) {
+    return BodyPosition.SITTING;
+  } else {
+    return BodyPosition.LYING;
+  }
+}
+
+// Function to detect falls based on accelerometer data
+function detectFall(accelX: number, accelY: number, accelZ: number, previousDataExists: boolean): boolean {
+  // Calculate total acceleration magnitude
+  const totalAccel = Math.sqrt(accelX * accelX + accelY * accelY + accelZ * accelZ);
+  
+  // Simple fall detection algorithm
+  // In a real implementation, this would consider:
+  // 1. A sudden acceleration spike (>2.5g)
+  // 2. A rapid change in orientation (>45° in <1s)
+  // 3. Followed by a period of inactivity
+  
+  // For simulation, we'll use a simple threshold-based approach with some randomness
+  if (previousDataExists && totalAccel > 2.5 && Math.random() < 0.01) {
+    return true;
+  }
+  
+  return false;
+}
+
 // Function to generate random health data
 function generateRandomData() {
   const now = new Date();
@@ -32,6 +70,32 @@ function generateRandomData() {
   const systolic = Math.max(80, Math.min(180, systolicDefault + systolicVariation));
   const diastolic = Math.max(50, Math.min(120, diastolicDefault + diastolicVariation));
   
+  // Generate random accelerometer data (in g, where 1g = 9.81 m/s²)
+  const accelX = (Math.random() * 2) - 1; // -1g to 1g
+  const accelY = (Math.random() * 2) - 1; // -1g to 1g
+  const accelZ = (Math.random() * 2) - 1; // -1g to 1g
+  
+  // Generate random gyroscope data (in degrees/second)
+  const gyroX = (Math.random() * 20) - 10; // -10 to 10 degrees/second
+  const gyroY = (Math.random() * 20) - 10;
+  const gyroZ = (Math.random() * 20) - 10;
+  
+  // Default user height (in cm)
+  const userHeight = 170;
+  
+  // Calculate body position
+  const bodyPosition = calculateBodyPosition(accelX, accelY, accelZ, userHeight);
+  
+  // Detect falls (assuming we don't have previous data point in this simplified example)
+  const fallDetected = detectFall(accelX, accelY, accelZ, true);
+  
+  // Generate movement type based on acceleration and body position
+  const movementTypes = ["walking", "idle", "running", "climbing_stairs", "descending_stairs"];
+  const movement = movementTypes[Math.floor(Math.random() * movementTypes.length)];
+  
+  // Calculate immobility time if fall is detected (between 0 and 60 seconds)
+  const immobilityTime = fallDetected ? Math.floor(Math.random() * 60) : undefined;
+  
   return {
     timestamp: now.toISOString(),
     glucose,
@@ -40,7 +104,23 @@ function generateRandomData() {
     temperature,
     systolic,
     diastolic,
-    movement: "idle"
+    movement,
+    // Accelerometer data
+    accel_x: accelX,
+    accel_y: accelY,
+    accel_z: accelZ,
+    // Gyroscope data
+    gyro_x: gyroX,
+    gyro_y: gyroY,
+    gyro_z: gyroZ,
+    // User data
+    user_height: userHeight,
+    // Body position
+    body_position: bodyPosition,
+    // Fall detection
+    fall_detected: fallDetected,
+    fall_timestamp: fallDetected ? now : undefined,
+    immobility_time: immobilityTime
   };
 }
 
@@ -70,10 +150,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
           data: data
         }));
         
+        // Converter timestamp para formato compatível com Date
+        const adjustedData = {
+          ...data,
+          timestamp: new Date(data.timestamp),
+          fall_timestamp: data.fall_timestamp ? new Date(data.fall_timestamp) : undefined
+        };
+        
         // Store reading in memory storage
-        storage.createReading(data).catch(err => console.error('Error storing reading:', err));
+        storage.createReading(adjustedData).catch(err => console.error('Error storing reading:', err));
+        
+        // If a fall is detected, broadcast an alert
+        if (data.fall_detected) {
+          console.log('Fall detected in data sample - sending alert');
+          
+          // Create a payload with information about the fall
+          const fallPayload = {
+            user_id: 1, // Assuming a single user for this prototype
+            location: 'Home',
+            position: data.body_position,
+            heart_rate: data.heart_rate,
+            oxygen: data.oxygen,
+            immobility_time: data.immobility_time || 0,
+            accel_data: {
+              x: data.accel_x,
+              y: data.accel_y,
+              z: data.accel_z
+            }
+          };
+          
+          // Broadcast the fall alert to all connected clients
+          broadcastFallAlert(wss, fallPayload);
+          
+          // Create a high-priority alert for the fall
+          storage.createAlert({
+            parameter: 'fall',
+            value: 1,
+            status: 'high',
+            is_read: false
+          }).catch(err => console.error('Error creating fall alert:', err));
+        }
       }
-    }, 60000); // Every minute
+    }, 30000); // For demo purposes, we're checking more frequently
     
     // Setup interval for connection status changes (occasional disconnects)
     const connectionInterval = setInterval(() => {
@@ -108,10 +226,75 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
     }, 30000); // Check every 30 seconds
     
+    // Occasionally simulate fall detection independent of health data
+    const fallSimulationInterval = setInterval(() => {
+      if (ws.readyState === WebSocket.OPEN) {
+        // 2% chance of simulating a fall detection
+        if (Math.random() < 0.02) {
+          console.log('Simulating fall detection event');
+          
+          // Generate vital signs that might be affected by a fall
+          const heartRate = Math.floor(Math.random() * 30) + 90; // Elevated heart rate (90-120 bpm)
+          const oxygen = Math.max(90, 98 - Math.floor(Math.random() * 5)); // Potentially lower oxygen (93-98%)
+          const immobilityTime = Math.floor(Math.random() * 60) + 5; // 5-65 seconds of immobility
+          
+          // Create a fall detection payload
+          const fallPayload = {
+            user_id: 1,
+            location: 'Home',
+            position: BodyPosition.LYING,
+            heart_rate: heartRate,
+            oxygen: oxygen,
+            immobility_time: immobilityTime,
+            accel_data: {
+              x: 0.2,
+              y: 1.5,
+              z: 0.8
+            },
+            timestamp: new Date().toISOString(),
+            severity: immobilityTime > 30 ? 'high' : 'medium'
+          };
+          
+          // Broadcast the fall alert
+          broadcastFallAlert(wss, fallPayload);
+          
+          // Create a high-priority alert for the fall
+          storage.createAlert({
+            parameter: 'fall',
+            value: 1,
+            status: 'high',
+            is_read: false
+          }).catch(err => console.error('Error creating fall alert:', err));
+        }
+      }
+    }, 60000); // Check every minute
+    
     ws.on('close', () => {
       console.log('Client disconnected');
       clearInterval(dataInterval);
       clearInterval(connectionInterval);
+      clearInterval(fallSimulationInterval);
+    });
+    
+    // Handle incoming messages from client
+    ws.on('message', (message) => {
+      try {
+        const parsed = JSON.parse(message.toString());
+        
+        if (parsed.type === 'fallResponse') {
+          console.log('Received fall response:', parsed.data);
+          
+          // In a real application, this would update the fall alert record
+          // and potentially trigger emergency services if confirmed
+          if (parsed.data.confirmed) {
+            console.log('Fall confirmed - would trigger emergency notifications in production');
+          } else {
+            console.log('Fall marked as false alarm');
+          }
+        }
+      } catch (err) {
+        console.error('Error parsing WebSocket message:', err);
+      }
     });
   });
   
@@ -147,8 +330,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     // Simulate scanning for data
     const scanData = generateRandomData();
     
+    // Converter timestamp para formato compatível com Date
+    const adjustedScanData = {
+      ...scanData,
+      timestamp: new Date(scanData.timestamp),
+      fall_timestamp: scanData.fall_timestamp ? new Date(scanData.fall_timestamp) : undefined
+    };
+    
     // Store the data
-    storage.createReading(scanData).catch(err => console.error('Error storing scanned reading:', err));
+    storage.createReading(adjustedScanData).catch(err => console.error('Error storing scanned reading:', err));
     
     res.json({ 
       message: 'Escaneamento concluído com sucesso', 
@@ -172,6 +362,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
       timestamp: new Date().toISOString() 
     });
   });
+  
+  // Special endpoint for fall detection confirmations
+  app.post('/api/fall/confirm', (req, res) => {
+    const { fallId, confirmed } = req.body;
+    
+    if (fallId === undefined) {
+      return res.status(400).json({ message: 'ID da queda é obrigatório' });
+    }
+    
+    if (confirmed) {
+      console.log(`Fall ID ${fallId} confirmed - would trigger emergency services in production`);
+      // In a real application, this would:
+      // 1. Update the database to mark the fall as confirmed
+      // 2. Potentially send notifications to emergency contacts
+      // 3. Possibly initiate an automated emergency call
+    } else {
+      console.log(`Fall ID ${fallId} marked as false alarm`);
+      // In a real application, this would update the database to mark the fall as a false alarm
+    }
+    
+    res.json({
+      message: confirmed ? 'Queda confirmada. Serviços de emergência seriam notificados em um ambiente de produção.' : 'Queda marcada como falso alarme.',
+      timestamp: new Date().toISOString()
+    });
+  });
+  
+  // Helper function to send fall alert to all connected clients
+  function broadcastFallAlert(wss: WebSocketServer, fallData: any) {
+    wss.clients.forEach(client => {
+      if (client.readyState === WebSocket.OPEN) {
+        client.send(JSON.stringify({
+          type: 'fallAlert',
+          data: {
+            id: Date.now(), // Using timestamp as a unique ID
+            timestamp: new Date().toISOString(),
+            ...fallData
+          }
+        }));
+      }
+    });
+    
+    // In a real application, this would also:
+    // 1. Store the fall event in the database
+    // 2. If the user doesn't respond within a certain timeframe, 
+    //    potentially auto-escalate to emergency contacts
+  }
 
   return httpServer;
 }

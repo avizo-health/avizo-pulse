@@ -73,13 +73,35 @@ export class MemStorage implements IStorage {
       systolic: reading.systolic || null,
       diastolic: reading.diastolic || null,
       movement: reading.movement || null,
-      timestamp: reading.timestamp ? new Date(reading.timestamp) : new Date()
+      timestamp: reading.timestamp ? new Date(reading.timestamp) : new Date(),
+      // Novos campos para acelerômetro e giroscópio
+      accel_x: reading.accel_x || null,
+      accel_y: reading.accel_y || null,
+      accel_z: reading.accel_z || null,
+      gyro_x: reading.gyro_x || null,
+      gyro_y: reading.gyro_y || null,
+      gyro_z: reading.gyro_z || null,
+      user_height: reading.user_height || null,
+      body_position: reading.body_position || null,
+      fall_detected: reading.fall_detected || false,
+      fall_timestamp: reading.fall_timestamp ? new Date(reading.fall_timestamp) : null,
+      immobility_time: reading.immobility_time || null
     };
     
     this.readings.push(newReading);
     
     // Check for alerts
     this.checkForAlerts(newReading);
+    
+    // Criar um alerta específico para quedas
+    if (newReading.fall_detected) {
+      this.createAlert({
+        parameter: 'fall',
+        value: 1,
+        status: 'high',
+        is_read: false
+      }).catch(err => console.error('Error creating fall alert:', err));
+    }
     
     return newReading;
   }

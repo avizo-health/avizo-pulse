@@ -23,14 +23,14 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ currentRoute, setCu
             <button
               className={`w-full flex flex-col items-center py-2 transition-all duration-200 
                 ${location === item.path 
-                  ? 'text-blue-300 font-medium text-shadow-sm' 
+                  ? 'text-yellow-300 font-medium text-shadow-sm' 
                   : 'text-white text-opacity-70 hover:text-opacity-90'}`}
               onClick={() => handleNavigation(item.path)}
             >
               <span className="material-icons text-xl">{item.icon}</span>
               <span className="text-xs mt-1 font-medium">{item.label}</span>
               {location === item.path && (
-                <span className="block w-8 h-1 mt-1 bg-blue-400 rounded-full absolute bottom-0.5 opacity-70" />
+                <span className="block w-8 h-1 mt-1 bg-yellow-300 rounded-full absolute bottom-0.5 opacity-70" />
               )}
             </button>
           </li>

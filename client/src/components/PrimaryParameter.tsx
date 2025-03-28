@@ -49,11 +49,18 @@ const PrimaryParameter: React.FC<PrimaryParameterProps> = ({ parameter }) => {
   const rangeSize = parameter.maxValue - parameter.minValue;
   const normalizedValue = parameter.value ? Math.max(parameter.minValue, Math.min(parameter.maxValue, parameter.value)) : parameter.minValue;
   
+  // Determinar a classe correta com base no tipo de parâmetro
+  const parameterClass = parameter.id === 'glucose' ? 'glucose' :
+                        parameter.id === 'heartRate' ? 'heart-rate' :
+                        parameter.id === 'oxygen' ? 'oxygen' :
+                        parameter.id === 'temperature' ? 'temperature' :
+                        parameter.id === 'bloodPressure' ? 'blood-pressure' : '';
+  
   return (
-    <div className="primary-parameter-card p-5 mb-5 backdrop-blur-md">
+    <div className={`primary-parameter-card ${parameterClass} p-5 mb-5 backdrop-blur-md`}>
       <div className="flex justify-between items-center mb-3">
         <h2 className="font-bold text-lg text-white flex items-center">
-          <span className="material-icons text-yellow-300 mr-2">
+          <span className="material-icons text-blue-300 mr-2">
             {parameter.id === 'glucose' ? 'bloodtype' : 
              parameter.id === 'heartRate' ? 'favorite' :
              parameter.id === 'oxygen' ? 'air' :
@@ -63,7 +70,7 @@ const PrimaryParameter: React.FC<PrimaryParameterProps> = ({ parameter }) => {
           {parameter.name}
         </h2>
         <div className="flex items-center bg-black/20 rounded-full px-2.5 py-1 border border-white/10">
-          <span className="w-2 h-2 rounded-full bg-yellow-300 animate-pulse mr-1.5"></span>
+          <span className="w-2 h-2 rounded-full bg-blue-300 animate-pulse mr-1.5"></span>
           <span className="text-xs text-white/70">Atualizado há 1 min</span>
         </div>
       </div>
@@ -76,10 +83,10 @@ const PrimaryParameter: React.FC<PrimaryParameterProps> = ({ parameter }) => {
           <div className="text-sm text-white/60 mt-1">{parameter.unit}</div>
           <div className={`mt-2 text-sm font-semibold px-3 py-1 rounded-full inline-block ${
             parameter.status === 'normal' 
-              ? 'bg-green-500/30 text-green-300 border border-green-400/30' 
+              ? 'status-normal' 
               : parameter.status === 'alert' 
-                ? 'bg-yellow-500/30 text-yellow-300 border border-yellow-400/30' 
-                : 'bg-red-500/30 text-red-300 border border-red-400/30'
+                ? 'status-alert' 
+                : 'status-critical'
           }`}>
             {statusToLabel(parameter.status)}
           </div>
@@ -94,7 +101,7 @@ const PrimaryParameter: React.FC<PrimaryParameterProps> = ({ parameter }) => {
           strokeWidth={8}
         >
           <div className="flex items-center justify-center">
-            <span className="material-icons text-yellow-300 text-base">
+            <span className="material-icons text-blue-300 text-base">
               {parameter.trend && parameter.trend > 0 ? 'arrow_upward' : parameter.trend && parameter.trend < 0 ? 'arrow_downward' : 'remove'}
             </span>
             <span className="text-base text-white ml-0.5">{parameter.trend ? (parameter.trend > 0 ? `+${parameter.trend}` : parameter.trend) : '0'}</span>

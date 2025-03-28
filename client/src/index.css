@@ -7,12 +7,32 @@
     --glass-bg: rgba(255, 255, 255, 0.15);
     --glass-border: rgba(255, 255, 255, 0.18);
     --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
-    --yellow-primary: #ffff00;
-    --yellow-glow: 0 0 15px rgba(255, 255, 0, 0.6);
-    --yellow-gradient: linear-gradient(135deg, #ffff00 0%, #ffdd00 100%);
-    --blue-medical: #1e90ff;
-    --blue-medical-dark: #0066cc;
-    --bg-gradient: linear-gradient(135deg, #001029 0%, #00183d 50%, #001f4f 100%);
+    
+    /* Cores principais inspiradas nos apps de saúde */
+    --blue-primary: #0066cc;
+    --blue-secondary: #0a4d92;
+    --blue-dark: #003366;
+    --blue-light: #4d94ff;
+    
+    /* Cores de acento/destaque */
+    --orange-accent: #FF6B00;
+    --orange-light: #FF9F4D;
+    
+    /* Cores funcionais específicas para parâmetros */
+    --glucose-color: #FFB400;
+    --heart-rate-color: #FF5252;
+    --oxygen-color: #4DB6AC;
+    --temp-color: #FF9800;
+    --blood-pressure-color: #5C6BC0;
+    
+    /* Gradientes e backgrounds */
+    --bg-gradient: linear-gradient(135deg, #001c38 0%, #002b50 50%, #003566 100%);
+    --blue-gradient: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-secondary) 100%);
+    --orange-gradient: linear-gradient(135deg, var(--orange-accent) 0%, #FF8F3D 100%);
+    
+    /* Efeitos */
+    --blue-glow: 0 0 15px rgba(0, 102, 204, 0.5);
+    --orange-glow: 0 0 15px rgba(255, 107, 0, 0.5);
   }
 
   * {
@@ -35,7 +55,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='rgba(255,255,0,0.05)' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+    background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='rgba(77, 150, 255, 0.05)' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
     pointer-events: none;
     z-index: 0;
   }
@@ -57,38 +77,84 @@
     transform: translateY(-2px);
   }
   
-  .primary-gradient {
-    background: var(--yellow-gradient);
-    box-shadow: var(--yellow-glow);
+  .blue-gradient {
+    background: var(--blue-gradient);
+    box-shadow: var(--blue-glow);
   }
   
+  .orange-gradient {
+    background: var(--orange-gradient);
+    box-shadow: var(--orange-glow);
+  }
+  
+  /* Cartões para parâmetros de saúde por tipo */
   .health-parameter-card {
     @apply glass-card transition-all duration-200;
-    border-left: 4px solid var(--yellow-primary);
+    border-left: 4px solid var(--blue-primary);
     box-shadow: 0 4px 20px rgba(0, 30, 60, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
   }
   
   .health-parameter-card:hover {
-    box-shadow: 0 8px 25px rgba(0, 30, 60, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 0 1px rgba(255, 255, 0, 0.3);
+    box-shadow: 0 8px 25px rgba(0, 30, 60, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 0 1px rgba(0, 102, 204, 0.3);
+  }
+
+  .health-parameter-card.glucose {
+    border-left-color: var(--glucose-color);
+  }
+  
+  .health-parameter-card.heart-rate {
+    border-left-color: var(--heart-rate-color);
+  }
+  
+  .health-parameter-card.oxygen {
+    border-left-color: var(--oxygen-color);
+  }
+  
+  .health-parameter-card.temperature {
+    border-left-color: var(--temp-color);
+  }
+  
+  .health-parameter-card.blood-pressure {
+    border-left-color: var(--blood-pressure-color);
   }
   
   .primary-parameter-card {
     @apply glass-card transition-all duration-300;
-    border-left: 6px solid var(--yellow-primary);
+    border-left: 6px solid var(--blue-primary);
     background: rgba(255, 255, 255, 0.18);
     box-shadow: 0 8px 32px rgba(31, 38, 135, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   }
   
   .primary-parameter-card:hover {
-    box-shadow: 0 12px 32px rgba(31, 38, 135, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.15), 0 0 15px rgba(255, 255, 0, 0.3);
+    box-shadow: 0 12px 32px rgba(31, 38, 135, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.15), 0 0 15px rgba(0, 102, 204, 0.3);
+  }
+
+  .primary-parameter-card.glucose {
+    border-left-color: var(--glucose-color);
+  }
+  
+  .primary-parameter-card.heart-rate {
+    border-left-color: var(--heart-rate-color);
+  }
+  
+  .primary-parameter-card.oxygen {
+    border-left-color: var(--oxygen-color);
+  }
+  
+  .primary-parameter-card.temperature {
+    border-left-color: var(--temp-color);
+  }
+  
+  .primary-parameter-card.blood-pressure {
+    border-left-color: var(--blood-pressure-color);
   }
 
   .bottom-nav {
     @apply glass-card border-t-2 border-opacity-30;
-    background: rgba(0, 20, 40, 0.85);
+    background: rgba(0, 30, 60, 0.85);
     backdrop-filter: blur(12px);
     box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
-    border-top-color: rgba(255, 255, 0, 0.3);
+    border-top-color: rgba(0, 102, 204, 0.3);
   }
   
   /* Botões com efeito glassmórfico */
@@ -106,16 +172,30 @@
   
   .btn-glass-primary {
     @apply btn-glass;
-    background: rgba(255, 255, 0, 0.25);
-    border: 1px solid rgba(255, 255, 0, 0.3);
-    box-shadow: 0 4px 15px rgba(255, 255, 0, 0.15);
-    color: #ffff00;
+    background: rgba(0, 102, 204, 0.25);
+    border: 1px solid rgba(0, 102, 204, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 102, 204, 0.15);
+    color: var(--blue-light);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
   }
   
   .btn-glass-primary:hover {
-    background: rgba(255, 255, 0, 0.35);
-    box-shadow: 0 6px 20px rgba(255, 255, 0, 0.25);
+    background: rgba(0, 102, 204, 0.35);
+    box-shadow: 0 6px 20px rgba(0, 102, 204, 0.25);
+  }
+
+  .btn-glass-orange {
+    @apply btn-glass;
+    background: rgba(255, 107, 0, 0.25);
+    border: 1px solid rgba(255, 107, 0, 0.3);
+    box-shadow: 0 4px 15px rgba(255, 107, 0, 0.15);
+    color: var(--orange-light);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+  
+  .btn-glass-orange:hover {
+    background: rgba(255, 107, 0, 0.35);
+    box-shadow: 0 6px 20px rgba(255, 107, 0, 0.25);
   }
   
   /* Header com efeito glassmórfico */
@@ -127,9 +207,27 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   }
   
+  /* Estilos de status */
+  .status-normal {
+    @apply bg-green-500 bg-opacity-20 text-green-300 border border-green-400 border-opacity-30;
+  }
+  
+  .status-alert {
+    @apply bg-orange-500 bg-opacity-20 text-orange-300 border border-orange-400 border-opacity-30;
+  }
+  
+  .status-critical {
+    @apply bg-red-500 bg-opacity-20 text-red-300 border border-red-400 border-opacity-30;
+  }
+  
   /* Elemento com borda brilhante */
-  .glow-border {
-    border: 1px solid rgba(255, 255, 0, 0.3);
-    box-shadow: 0 0 10px rgba(255, 255, 0, 0.3);
+  .blue-glow-border {
+    border: 1px solid rgba(0, 102, 204, 0.3);
+    box-shadow: 0 0 10px rgba(0, 102, 204, 0.3);
+  }
+  
+  .orange-glow-border {
+    border: 1px solid rgba(255, 107, 0, 0.3);
+    box-shadow: 0 0 10px rgba(255, 107, 0, 0.3);
   }
 }

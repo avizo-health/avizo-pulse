@@ -1,0 +1,109 @@
+Prompt para Desenvolvimento do Aplicativo "avizo Pulse" no Replit
+Visão Geral do Aplicativo
+Desenvolva um aplicativo de monitoramento multiparamétrico chamado "avizo Pulse" que exibe em tempo real dados de saúde coletados por um dispositivo wearable. O aplicativo deve integrar as melhores características dos modelos de tela fornecidos, com foco em usabilidade e design intuitivo.
+
+Requisitos Principais
+1. Funcionalidades Básicas
+Monitoramento simultâneo de:
+
+Glicose (CGM) com leituras automáticas a cada minuto
+
+Frequência Cardíaca (PPG)
+
+Oxigenação do Sangue (SpO2)
+
+Temperatura Corporal
+
+Pressão Arterial (tecnologia óptica/PPG)
+
+Movimentos (acelerômetro/giroscópio)
+
+Conexão via Bluetooth com o dispositivo wearable
+
+Sincronização de dados quando o sinal for perdido e restabelecido
+
+Capacidade de escaneamento manual para preencher lacunas de dados
+
+2. Interface do Usuário (UI)
+Tela Principal:
+
+Exibição central do parâmetro principal selecionado (ex: glicose) com valor numérico grande
+
+Gráfico temporal dos últimos valores (similar ao FreeStyle LibreLink)
+
+Ícones de status para cada parâmetro monitorado
+
+Barra de navegação inferior com: Início, Diário, Alarmes, Relatórios, Configurações
+
+Menu de Relatórios:
+
+Padrões diários
+
+Tempo dentro do intervalo para cada parâmetro
+
+Eventos de valores críticos
+
+Médias diárias/semanais
+
+Gráficos personalizáveis por período
+
+Perfil do Usuário:
+
+Seção completa de informações pessoais (como em "Minhas Informações")
+
+Configurações de alertas personalizados para cada parâmetro
+
+Histórico de dispositivos conectados
+
+3. Design e Experiência do Usuário (UX)
+Design limpo e minimalista com bom contraste
+
+Cores diferenciadas para estados normais/alerta/crítico
+
+Notificações intuitivas para perda de sinal ou valores fora do intervalo
+
+Tutorial inicial para novos usuários
+
+Acessibilidade: tamanho de fonte ajustável, alto contraste disponível
+
+4. Requisitos Técnicos
+Desenvolvimento em React Native (para compatibilidade com iOS/Android)
+
+Armazenamento local seguro dos dados de saúde
+
+Sincronização opcional com nuvem (com criptografia)
+
+API para integração com outros aplicativos de saúde
+
+Suporte a múltiplos idiomas (começando por português)
+
+Textos em Português para a Interface
+(Utilizar tom amigável e claro, similar aos exemplos fornecidos)
+
+Exemplos:
+
+"Mantenha seu telefone próximo ao seu dispositivo para receber leituras a cada minuto."
+
+"Perda de sinal - as leituras serão retomadas quando a conexão for restabelecida."
+
+"Escaneie manualmente para preencher os dados das últimas horas."
+
+Entrega Esperada
+Crie um protótipo funcional no Replit que inclua:
+
+Tela principal com visualização de pelo menos 3 parâmetros simultâneos
+
+Menu de navegação básico
+
+Tela de perfil do usuário
+
+Exemplo de relatório gráfico
+
+Sistema de notificações básico
+
+Observações Finais
+Priorizar a experiência do usuário diabético, mas mantendo a versatilidade para outros públicos
+
+Manter consistência com os designs dos screenshots fornecidos
+
+Garantir que os dados de saúde sejam exibidos com clareza em qualquer condição de luz

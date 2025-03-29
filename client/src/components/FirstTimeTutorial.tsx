@@ -35,21 +35,21 @@ const FirstTimeTutorial: React.FC = () => {
           <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center mx-auto mb-4">
             <span className="material-icons text-3xl">favorite</span>
           </div>
-          <h2 className="text-xl font-bold mb-2">Bem-vindo ao avizo Pulse!</h2>
-          <p className="text-gray-600">Seu aplicativo de monitoramento de saúde em tempo real.</p>
+          <h2 className="text-xl font-bold text-black mb-2">Bem-vindo ao avizo Pulse!</h2>
+          <p className="text-black font-medium">Seu aplicativo de monitoramento de saúde em tempo real.</p>
         </div>
         <div className="space-y-4 mb-4">
           <div className="flex items-start">
             <span className="material-icons text-primary mr-2 mt-0.5">check_circle</span>
-            <p className="text-sm">Monitore sua glicose, frequência cardíaca, oxigenação e mais em um só lugar.</p>
+            <p className="text-sm text-black font-medium"><span className="font-bold">Monitore</span> sua glicose, frequência cardíaca, oxigenação e mais em um só lugar.</p>
           </div>
           <div className="flex items-start">
             <span className="material-icons text-primary mr-2 mt-0.5">check_circle</span>
-            <p className="text-sm">Receba alertas personalizados quando seus valores saírem do intervalo ideal.</p>
+            <p className="text-sm text-black font-medium"><span className="font-bold">Receba</span> alertas personalizados quando seus valores saírem do intervalo ideal.</p>
           </div>
           <div className="flex items-start">
             <span className="material-icons text-primary mr-2 mt-0.5">check_circle</span>
-            <p className="text-sm">Visualize relatórios detalhados para entender melhor sua saúde.</p>
+            <p className="text-sm text-black font-medium"><span className="font-bold">Visualize</span> relatórios detalhados para entender melhor sua saúde.</p>
           </div>
         </div>
         <button 

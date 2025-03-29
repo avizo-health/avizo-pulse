@@ -38,9 +38,8 @@ export default function ConnectionStatus() {
   }
   
   return (
-    <div className={`${bgClass} glass-card backdrop-blur-sm rounded-lg p-3 mb-4 flex items-center text-sm border border-white/10`}>
-      <span className={`material-icons mr-2 ${iconClass}`}>{localStatus.icon}</span>
-      <p className={textClass}>{localStatus.message}</p>
+    <div className={`${bgClass} glass-card backdrop-blur-sm rounded-lg p-4 mb-4 flex items-center justify-center`}>
+      <span className={`material-icons text-2xl ${iconClass}`}>{localStatus.icon}</span>
     </div>
   );
 }

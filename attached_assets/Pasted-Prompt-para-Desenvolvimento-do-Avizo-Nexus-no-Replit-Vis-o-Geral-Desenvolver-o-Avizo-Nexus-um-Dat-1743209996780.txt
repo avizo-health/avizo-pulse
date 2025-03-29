@@ -1,0 +1,155 @@
+Prompt para Desenvolvimento do Avizo Nexus no Replit
+Visão Geral
+Desenvolver o Avizo Nexus, um Data Health Wallet completo que:
+
+Centraliza dados do Avizo Pulse (monitoramento contínuo)
+
+Integra histórico médico do paciente
+
+Oferece análise preditiva com IA
+
+Conecta-se a sistemas de saúde (SUS, hospitais, laboratórios)
+
+Requisitos Principais
+1. Arquitetura Técnica
+Stack Principal:
+
+Backend: Python (FastAPI) + MongoDB (NoSQL)
+
+Frontend: React Native (mobile) + Next.js (web)
+
+IA: PyTorch/TensorFlow (modelos pré-treinados)
+
+Módulos Essenciais:
+
+markdown
+Copy
+1. API Gateway - Integração com:
+   - Avizo Pulse (BLE/HTTP)
+   - SUS (API Datasus)
+   - Hospitais (HL7/FHIR)
+   - Laboratórios (Fleury, etc.)
+
+2. Data Lake - Armazenamento de:
+   - Exames (PDF, DICOM)
+   - Prontuários
+   - Dados de wearables
+
+3. Motor Preditivo - Modelos para:
+   - Diabetes (glicose + HbA1c)
+   - Risco cardiovascular 
+   - Pré-eclâmpsia
+   - Sepse
+2. Fluxo de Dados
+mermaid
+Copy
+flowchart TD
+    A[Avizo Pulse] -->|Dados Contínuos| B[API Avizo Nexus]
+    C[SUS] -->|Carteira Vacinal| B
+    D[Hospitais] -->|Prontuários| B
+    E[Laboratórios] -->|Exames| B
+    B --> F[Processamento/Armazenamento]
+    F --> G[Análise Preditiva]
+    G --> H[Alertas/Ações]
+3. Modelos de IA
+Implementar:
+
+python
+Copy
+# Exemplo: Detecção de Pré-eclâmpsia
+def check_preeclampsia(patient_data):
+    model = load_model('preeclampsia.h5')
+    inputs = preprocess(patient_data['bp'], patient_data['urine_protein'])
+    risk = model.predict(inputs)
+    return risk > 0.85  # Threshold
+Fontes de Dados para Treinamento:
+
+NIH Clinical Trials
+
+Datasets públicos de sinais vitais
+
+Dados anonimizados de parceiros
+
+4. Interface do Usuário
+Princípios de Design:
+
+Prioridade 1: Visualização clara de tendências
+
+Prioridade 2: Alertas acionáveis
+
+Prioridade 3: Exportação para médicos
+
+Wireframe Básico:
+
+Copy
+[Header] Avizo Nexus ▼ Notificações 🔔  
+-------------------------------------  
+[Sidebar] Início | Exames | Alertas | Config  
+-------------------------------------  
+[Main]  
+📈 Variação de Glicose (7 dias)  
+⚠️ Alerta: Pressão elevada às 15:22  
+📄 Exames Recentes: [Hemograma 12/05]  
+💉 Próxima Vacina: Febre Amarela (30/06)  
+5. Segurança e Conformidade
+Implementar:
+
+Criptografia AES-256
+
+Autenticação Biométrica + 2FA
+
+Auditoria de acesso (LGPD/GDPR)
+
+Certificação ANVISA Classe II
+
+6. Roadmap
+Fase 1 (3 meses):
+
+MVP com integração Avizo Pulse + upload manual
+Fase 2 (6 meses):
+
+Conexão SUS/Hospitais
+Fase 3 (12 meses):
+
+Marketplace de dados anonimizados
+
+Como Implementar no Replit
+Inicie um projeto Python
+
+Cole este código base:
+
+python
+Copy
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class PatientData(BaseModel):
+    glucose: float
+    blood_pressure: str
+    spo2: int
+    # ... outros campos
+
+@app.post("/api/pulse-data")
+async def receive_data(data: PatientData):
+    # Lógica para processar dados
+    return {"status": "success"}
+Instale dependências:
+
+bash
+Copy
+pip install fastapi uvicorn pymongo torch
+Teste com:
+
+bash
+Copy
+curl -X POST "http://localhost:8000/api/pulse-data" -H "Content-Type: application/json" -d '{"glucose":120,"blood_pressure":"120/80","spo2":98}'
+Próximos Passos
+Prototipar API Gateway
+
+Implementar banco de dados
+
+Treinar modelos iniciais de IA
+
+Criar interface básica

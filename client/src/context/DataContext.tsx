@@ -5,12 +5,21 @@ import { processHealthData, calculatePercentageInRange, calculateTrend } from '@
 import { CONNECTION_STATUSES } from '@/lib/constants';
 import { apiRequest } from '@/lib/queryClient';
 
+// Tipo para alertas de triagem
+export interface TriageAlert {
+  title: string;
+  message: string;
+  priority: 'low' | 'medium' | 'high' | 'critical';
+  timestamp: Date;
+}
+
 interface DataContextType {
   healthParameters: Record<string, HealthParameter>;
   primaryParameter: HealthParameter | null;
   setPrimaryParameterId: (id: string) => void;
   connectionStatus: ConnectionStatus;
   alerts: Alert[];
+  triageAlerts: TriageAlert[];
   scanForData: () => Promise<void>;
   registerEvent: (type: string, value?: string, notes?: string) => Promise<void>;
   dailySummary: DailySummary;
@@ -18,6 +27,7 @@ interface DataContextType {
   dismissTutorial: () => void;
   activeAlert: {message: string, type: string} | null;
   dismissAlert: () => void;
+  dismissTriageAlert: (index: number) => void;
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
@@ -36,6 +46,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
   
   // Alerts
   const [alerts, setAlerts] = useState<Alert[]>([]);
+  
+  // Triage Alerts
+  const [triageAlerts, setTriageAlerts] = useState<TriageAlert[]>([]);
   
   // Active alert notification
   const [activeAlert, setActiveAlert] = useState<{message: string, type: string} | null>(null);
@@ -104,10 +117,63 @@ export function DataProvider({ children }: { children: ReactNode }) {
         
         // Check for alerts
         checkForAlerts(lastMessage.data);
+        
+        // Processar alertas de triagem (se houver)
+        if (lastMessage.data.triage_alerts && Array.isArray(lastMessage.data.triage_alerts)) {
+          const newAlerts = lastMessage.data.triage_alerts.map((alert: any) => ({
+            ...alert,
+            timestamp: new Date(alert.timestamp)
+          }));
+          
+          if (newAlerts.length > 0) {
+            setTriageAlerts(prev => {
+              // Adicionar apenas alertas que não já existem na lista
+              const existingAlertTitles = new Set(prev.map((a: TriageAlert) => a.title));
+              const uniqueNewAlerts = newAlerts.filter((a: any) => !existingAlertTitles.has(a.title));
+              
+              return [...uniqueNewAlerts, ...prev].slice(0, 20); // Limite de 20 alertas
+            });
+          }
+        }
         break;
         
       case 'connectionStatus':
         setConnectionStatus(lastMessage.data);
+        break;
+        
+      case 'triageAlerts':
+        if (Array.isArray(lastMessage.data)) {
+          const formattedAlerts = lastMessage.data.map((alert: any) => ({
+            ...alert,
+            timestamp: new Date(alert.timestamp)
+          }));
+          
+          if (formattedAlerts.length > 0) {
+            setTriageAlerts(prev => {
+              // Adicionar apenas alertas que não já existem na lista
+              const existingAlertTitles = new Set(prev.map((a: TriageAlert) => a.title));
+              const uniqueNewAlerts = formattedAlerts.filter((a: any) => !existingAlertTitles.has(a.title));
+              
+              return [...uniqueNewAlerts, ...prev].slice(0, 20); // Limite de 20 alertas
+            });
+            
+            // Mostrar uma notificação se houver alertas de alta prioridade
+            const highPriorityAlerts = formattedAlerts.filter(
+              (a: any) => a.priority === 'high' || a.priority === 'critical'
+            );
+            
+            if (highPriorityAlerts.length > 0) {
+              const alert = highPriorityAlerts[0];
+              showAlertNotification(`${alert.title}: ${alert.message}`, 'critical');
+            }
+          }
+        }
+        break;
+        
+      case 'fallAlert':
+        console.log('Recebido alerta de queda via WebSocket:', lastMessage.data);
+        // Tocar som de alerta
+        console.log('Reproduzindo som de alerta de queda');
         break;
     }
   }, [lastMessage]);
@@ -212,6 +278,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
     setActiveAlert(null);
   };
   
+  // Dismiss triage alert
+  const dismissTriageAlert = (index: number) => {
+    setTriageAlerts(prev => prev.filter((_, i) => i !== index));
+  };
+  
   // Value for the context
   const value: DataContextType = {
     healthParameters,
@@ -219,13 +290,15 @@ export function DataProvider({ children }: { children: ReactNode }) {
     setPrimaryParameterId,
     connectionStatus,
     alerts,
+    triageAlerts,
     scanForData,
     registerEvent,
     dailySummary,
     showTutorial,
     dismissTutorial,
     activeAlert,
-    dismissAlert
+    dismissAlert,
+    dismissTriageAlert
   };
   
   return (

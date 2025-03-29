@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useData } from '@/context/DataContext';
 import { DailySummary as DailySummaryType } from '@/lib/types';
 
-const DailySummary: React.FC = () => {
+export default function DailySummary() {
   // Default summary data
   const defaultSummary: DailySummaryType = {
     inRange: 75, 
@@ -64,6 +64,4 @@ const DailySummary: React.FC = () => {
       </div>
     </div>
   );
-};
-
-export default DailySummary;
+}

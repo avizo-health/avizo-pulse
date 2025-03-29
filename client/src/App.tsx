@@ -9,10 +9,10 @@ import Alarms from "@/pages/Alarms";
 import Reports from "@/pages/Reports";
 import Settings from "@/pages/Settings";
 import NotFound from "@/pages/not-found";
-import BottomNavigation from "@/components/BottomNavigation";
-import Header from "@/components/Header";
-import AlertNotification from "@/components/AlertNotification";
-import FirstTimeTutorial from "@/components/FirstTimeTutorial";
+import { default as BottomNavigation } from "@/components/BottomNavigation";
+import { default as Header } from "@/components/Header";
+// Não precisamos importar AlertNotification aqui, ele é usado dentro dos componentes
+import { default as FirstTimeTutorial } from "@/components/FirstTimeTutorial";
 import { DataProvider } from "./context/DataContext";
 
 function Router() {
@@ -42,7 +42,6 @@ function App() {
       <DataProvider>
         <Router />
         <Toaster />
-        <AlertNotification />
         <FirstTimeTutorial />
       </DataProvider>
     </QueryClientProvider>

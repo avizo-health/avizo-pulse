@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import ConnectionStatus from '@/components/ConnectionStatus';
-import PrimaryParameter from '@/components/PrimaryParameter';
-import ParameterCard from '@/components/ParameterCard';
-import DailySummary from '@/components/DailySummary';
+import { default as ConnectionStatus } from '@/components/ConnectionStatus';
+import { default as PrimaryParameter } from '@/components/PrimaryParameter';
+import { default as ParameterCard } from '@/components/ParameterCard';
+import { default as DailySummary } from '@/components/DailySummary';
 import { FallDetection } from '@/components/FallDetection';
 import { MotionDisplay } from '@/components/MotionDisplay';
+import { AlertList } from '@/components/AlertNotification';
 import { useData } from '@/context/DataContext';
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -27,6 +28,8 @@ const Home: React.FC = () => {
   let registerEvent = async (type: string, value?: string, notes?: string) => {
     console.log('Context not ready, registerEvent:', type, value, notes);
   };
+  let triageAlerts: any[] = [];
+  let dismissTriageAlert = (index: number) => console.log('Context not ready, dismissTriageAlert:', index);
   
   try {
     const context = useData();
@@ -35,6 +38,8 @@ const Home: React.FC = () => {
     setPrimaryParameterId = context.setPrimaryParameterId;
     scanForData = context.scanForData;
     registerEvent = context.registerEvent;
+    triageAlerts = context.triageAlerts;
+    dismissTriageAlert = context.dismissTriageAlert;
   } catch (error) {
     console.log('Data context not yet available in Home component');
   }
@@ -68,6 +73,17 @@ const Home: React.FC = () => {
     <main className="flex-1 p-4 overflow-auto pb-20 relative">
       <div className="max-w-md mx-auto">
         <ConnectionStatus />
+        
+        {/* Mostrar alertas de triagem, se houver */}
+        {triageAlerts.length > 0 && (
+          <div className="mb-4 mt-2">
+            <AlertList 
+              alerts={triageAlerts} 
+              onDismiss={dismissTriageAlert}
+              maxAlerts={3}
+            />
+          </div>
+        )}
         
         {/* Primary Parameter Display */}
         <div className="mt-2 mb-4">

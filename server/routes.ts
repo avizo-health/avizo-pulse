@@ -5,6 +5,7 @@ import { WebSocketServer } from "ws";
 import { WebSocket } from "ws";
 
 import { BodyPosition } from "../client/src/lib/types";
+import { patientTriage } from "./triage";
 
 // Function to determine body position based on accelerometer and gyroscope data
 function calculateBodyPosition(accelX: number, accelY: number, accelZ: number, userHeight: number): BodyPosition {
@@ -41,6 +42,16 @@ function detectFall(accelX: number, accelY: number, accelZ: number, previousData
   
   return false;
 }
+
+// Perfil de usuário padrão para triagem
+const mockUserProfile = {
+  id: 1,
+  age: 58,
+  gender: "masculino",
+  height: 170,
+  weight: 78,
+  medical_history: ["diabetes tipo 2", "hipertensão"]
+};
 
 // Function to generate random health data
 function generateRandomData() {
@@ -96,7 +107,8 @@ function generateRandomData() {
   // Calculate immobility time if fall is detected (between 0 and 60 seconds)
   const immobilityTime = fallDetected ? Math.floor(Math.random() * 60) : undefined;
   
-  return {
+  // Criar o objeto de dados
+  const healthData = {
     timestamp: now.toISOString(),
     glucose,
     heart_rate: heartRate,
@@ -121,6 +133,25 @@ function generateRandomData() {
     fall_detected: fallDetected,
     fall_timestamp: fallDetected ? now : undefined,
     immobility_time: immobilityTime
+  };
+  
+  // Executar a triagem e adicionar os resultados
+  const sensorData = {
+    systolic: healthData.systolic,
+    diastolic: healthData.diastolic,
+    heart_rate: healthData.heart_rate,
+    glucose: healthData.glucose,
+    oxygen: healthData.oxygen,
+    temperature: healthData.temperature,
+    fall_detected: healthData.fall_detected
+  };
+  
+  // Executar a triagem e adicionar alertas aos dados de saúde
+  const triageAlerts = patientTriage(sensorData, mockUserProfile);
+  
+  return {
+    ...healthData,
+    triage_alerts: triageAlerts
   };
 }
 
@@ -326,6 +357,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
   
+  // Endpoint para realizar triagem inteligente
+  app.post('/api/triage', (req, res) => {
+    try {
+      const { sensorData, userProfile } = req.body;
+      
+      if (!sensorData || !userProfile) {
+        return res.status(400).json({ message: 'Dados do sensor e perfil do usuário são obrigatórios' });
+      }
+      
+      const alerts = patientTriage(sensorData, userProfile);
+      
+      // Para alertas críticos, poderíamos salvar no banco de dados
+      const criticalAlerts = alerts.filter(alert => 
+        alert.priority === 'high' || alert.priority === 'critical'
+      );
+      
+      if (criticalAlerts.length > 0) {
+        console.log('Alertas críticos detectados:', criticalAlerts);
+        // Aqui poderíamos salvar os alertas no banco de dados
+      }
+      
+      res.json({ alerts });
+    } catch (error) {
+      console.error('Erro na triagem:', error);
+      res.status(500).json({ message: 'Falha ao processar triagem' });
+    }
+  });
+  
   app.post('/api/scan', (req, res) => {
     // Simulate scanning for data
     const scanData = generateRandomData();
@@ -407,6 +466,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     // 1. Store the fall event in the database
     // 2. If the user doesn't respond within a certain timeframe, 
     //    potentially auto-escalate to emergency contacts
+  }
+  
+  // Helper function to send triage alerts to all connected clients
+  function broadcastTriageAlerts(wss: WebSocketServer, alerts: any[]) {
+    wss.clients.forEach(client => {
+      if (client.readyState === WebSocket.OPEN) {
+        client.send(JSON.stringify({
+          type: 'triageAlerts',
+          data: alerts
+        }));
+      }
+    });
+    
+    // In a real application, this would also:
+    // 1. Store the alerts in the database
+    // 2. Potentially trigger notifications based on alert priority
   }
 
   return httpServer;

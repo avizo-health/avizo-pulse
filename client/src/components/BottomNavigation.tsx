@@ -7,7 +7,7 @@ interface BottomNavigationProps {
   setCurrentRoute: (route: string) => void;
 }
 
-const BottomNavigation: React.FC<BottomNavigationProps> = ({ currentRoute, setCurrentRoute }) => {
+export default function BottomNavigation({ currentRoute, setCurrentRoute }: BottomNavigationProps) {
   const [location, navigate] = useLocation();
 
   const handleNavigation = (path: string) => {
@@ -38,6 +38,4 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ currentRoute, setCu
       </ul>
     </nav>
   );
-};
-
-export default BottomNavigation;
+}

@@ -3,7 +3,7 @@ import { useData } from '@/context/DataContext';
 import { CONNECTION_STATUSES } from '@/lib/constants';
 import { ConnectionStatus as StatusType } from '@/lib/types';
 
-const ConnectionStatus: React.FC = () => {
+export default function ConnectionStatus() {
   // Default connection status
   const defaultStatus: StatusType = {
     status: 'connected',
@@ -41,6 +41,4 @@ const ConnectionStatus: React.FC = () => {
       <p>{localStatus.message}</p>
     </div>
   );
-};
-
-export default ConnectionStatus;
+}

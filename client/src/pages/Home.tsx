@@ -92,9 +92,9 @@ const Home: React.FC = () => {
         
         {/* Secondary Parameters Grid */}
         <div className="glass-card p-5 mb-6 backdrop-blur-md">
-          <h2 className="font-bold text-lg mb-3 text-white flex items-center">
+          <h2 className="font-bold text-lg mb-3 text-white flex items-center justify-start">
             <span className="material-icons text-yellow-300 mr-2">monitor_heart</span>
-            Outros Parâmetros
+            <span>Outros Parâmetros</span>
           </h2>
           <div className="grid grid-cols-2 gap-3">
             {secondaryParameters.map(param => (
@@ -114,18 +114,18 @@ const Home: React.FC = () => {
         
         {/* Motion and Position Monitoring */}
         <div className="glass-card p-5 mb-6 backdrop-blur-md">
-          <h2 className="font-bold text-lg mb-3 text-white flex items-center">
+          <h2 className="font-bold text-lg mb-3 text-white flex items-center justify-start">
             <span className="material-icons text-yellow-300 mr-2">direction_walk</span>
-            Monitoramento de Movimento
+            <span>Monitoramento de Movimento</span>
           </h2>
           <MotionDisplay />
         </div>
         
         {/* Daily Summary */}
         <div className="glass-card p-5 mb-6 backdrop-blur-md">
-          <h2 className="font-bold text-lg mb-3 text-white flex items-center">
+          <h2 className="font-bold text-lg mb-3 text-white flex items-center justify-start">
             <span className="material-icons text-yellow-300 mr-2">summarize</span>
-            Resumo Diário
+            <span>Resumo Diário</span>
           </h2>
           <DailySummary />
         </div>

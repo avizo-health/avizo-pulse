@@ -1,0 +1,77 @@
+# Script de triagem inteligente com base em sensores e histórico do paciente
+
+def emitir_alerta(titulo, mensagem, prioridade="media"):
+    alerta = {
+        "titulo": titulo,
+        "mensagem": mensagem,
+        "prioridade": prioridade
+    }
+    print(f"[ALERTA - {prioridade.upper()}] {titulo}: {mensagem}")
+    return alerta
+
+def triagem_paciente(dados_sensor, perfil_usuario):
+    alertas = []
+
+    # Hipertensão
+    sistolica = dados_sensor.get("pressao_sistolica")
+    diastolica = dados_sensor.get("pressao_diastolica")
+    if sistolica >= 140 or diastolica >= 90:
+        alertas.append(emitir_alerta(
+            "Possível crise hipertensiva",
+            f"PA: {sistolica}/{diastolica} mmHg",
+            prioridade="alta"
+        ))
+
+    # Taquicardia
+    fc = dados_sensor.get("frequencia_cardiaca")
+    idade = perfil_usuario.get("idade")
+    if idade >= 18 and fc > 100:
+        alertas.append(emitir_alerta(
+            "Taquicardia detectada",
+            f"Frequência Cardíaca: {fc} bpm",
+            prioridade="media"
+        ))
+
+    # Glicemia
+    glicose = dados_sensor.get("glicose")
+    historico = perfil_usuario.get("historico", [])
+    if glicose < 70:
+        alertas.append(emitir_alerta(
+            "Hipoglicemia detectada",
+            f"Glicose: {glicose} mg/dL. Paciente com histórico: {', '.join(historico)}",
+            prioridade="alta"
+        ))
+    elif glicose > 180:
+        alertas.append(emitir_alerta(
+            "Hiperglicemia detectada",
+            f"Glicose: {glicose} mg/dL. Paciente com histórico: {', '.join(historico)}",
+            prioridade="media"
+        ))
+
+    # Queda
+    if dados_sensor.get("queda_detectada"):
+        alertas.append(emitir_alerta(
+            "Possível queda do paciente",
+            "Movimentos bruscos e imobilidade detectados.",
+            prioridade="critica"
+        ))
+
+    return alertas
+
+# --- EXEMPLO DE USO ---
+dados_sensor = {
+    "pressao_sistolica": 150,
+    "pressao_diastolica": 95,
+    "frequencia_cardiaca": 110,
+    "glicose": 65,
+    "queda_detectada": True
+}
+
+perfil_usuario = {
+    "idade": 58,
+    "sexo": "masculino",
+    "altura_cm": 175,
+    "historico": ["diabetes tipo 2", "hipertensao"]
+}
+
+triagem_paciente(dados_sensor, perfil_usuario)

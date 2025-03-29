@@ -6,17 +6,18 @@
   :root {
     --glass-bg: rgba(255, 255, 255, 0.15);
     --glass-border: rgba(255, 255, 255, 0.18);
-    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
     
-    /* Cores principais inspiradas nos apps de saúde */
-    --blue-primary: #0066cc;
-    --blue-secondary: #0a4d92;
-    --blue-dark: #003366;
-    --blue-light: #4d94ff;
+    /* Cores principais do avizoPulse */
+    --avizo-primary: #f7b432;
+    --avizo-secondary: #e0a012;
+    --avizo-background: #B4B35D;
+    --avizo-dark: #98974C;
+    --avizo-light: #D5D588;
     
     /* Cores de acento/destaque */
-    --orange-accent: #FF6B00;
-    --orange-light: #FF9F4D;
+    --avizo-accent: #f7b432;
+    --avizo-accent-light: #FFD166;
     
     /* Cores funcionais específicas para parâmetros */
     --glucose-color: #FFB400;
@@ -26,13 +27,12 @@
     --blood-pressure-color: #5C6BC0;
     
     /* Gradientes e backgrounds */
-    --bg-gradient: linear-gradient(135deg, #001c38 0%, #002b50 50%, #003566 100%);
-    --blue-gradient: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-secondary) 100%);
-    --orange-gradient: linear-gradient(135deg, var(--orange-accent) 0%, #FF8F3D 100%);
+    --bg-gradient: #B4B35D;
+    --avizo-gradient: linear-gradient(135deg, var(--avizo-primary) 0%, var(--avizo-secondary) 100%);
+    --yellow-gradient: linear-gradient(135deg, var(--avizo-accent) 0%, #FFB100 100%);
     
     /* Efeitos */
-    --blue-glow: 0 0 15px rgba(0, 102, 204, 0.5);
-    --orange-glow: 0 0 15px rgba(255, 107, 0, 0.5);
+    --yellow-glow: 0 0 15px rgba(247, 180, 50, 0.5);
   }
 
   * {
@@ -43,7 +43,7 @@
     @apply font-sans antialiased text-foreground;
     background: var(--bg-gradient);
     background-attachment: fixed;
-    color: #ffffff;
+    color: #000000;
     min-height: 100vh;
     position: relative;
   }
@@ -64,7 +64,7 @@
 @layer components {
   .glass-card {
     @apply rounded-xl border border-solid border-opacity-30 transition-all;
-    background: var(--glass-bg);
+    background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-color: var(--glass-border);
@@ -72,30 +72,30 @@
   }
   
   .glass-card:hover {
-    background: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.3);
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
     transform: translateY(-2px);
   }
   
-  .blue-gradient {
-    background: var(--blue-gradient);
-    box-shadow: var(--blue-glow);
+  .avizo-gradient {
+    background: var(--avizo-gradient);
+    box-shadow: var(--yellow-glow);
   }
   
-  .orange-gradient {
-    background: var(--orange-gradient);
-    box-shadow: var(--orange-glow);
+  .yellow-gradient {
+    background: var(--yellow-gradient);
+    box-shadow: var(--yellow-glow);
   }
   
   /* Cartões para parâmetros de saúde por tipo */
   .health-parameter-card {
     @apply glass-card transition-all duration-200;
-    border-left: 4px solid var(--blue-primary);
-    box-shadow: 0 4px 20px rgba(0, 30, 60, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    border-left: 4px solid var(--avizo-primary);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
   }
   
   .health-parameter-card:hover {
-    box-shadow: 0 8px 25px rgba(0, 30, 60, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 0 1px rgba(0, 102, 204, 0.3);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 0 1px rgba(247, 180, 50, 0.3);
   }
 
   .health-parameter-card.glucose {
@@ -120,13 +120,13 @@
   
   .primary-parameter-card {
     @apply glass-card transition-all duration-300;
-    border-left: 6px solid var(--blue-primary);
-    background: rgba(255, 255, 255, 0.18);
-    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    border-left: 6px solid var(--avizo-primary);
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
   }
   
   .primary-parameter-card:hover {
-    box-shadow: 0 12px 32px rgba(31, 38, 135, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.15), 0 0 15px rgba(0, 102, 204, 0.3);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 15px rgba(247, 180, 50, 0.3);
   }
 
   .primary-parameter-card.glucose {
@@ -151,83 +151,84 @@
 
   .bottom-nav {
     @apply glass-card border-t-2 border-opacity-30;
-    background: rgba(0, 30, 60, 0.85);
+    background: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(12px);
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
-    border-top-color: rgba(0, 102, 204, 0.3);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+    border-top-color: var(--avizo-primary);
   }
   
   /* Botões com efeito glassmórfico */
   .btn-glass {
-    @apply glass-card px-4 py-2 font-medium text-white transition-all;
-    background: rgba(255, 255, 255, 0.13);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    @apply glass-card px-4 py-2 font-medium transition-all;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    color: #000000;
   }
   
   .btn-glass:hover {
-    background: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
   }
   
   .btn-glass-primary {
     @apply btn-glass;
-    background: rgba(0, 102, 204, 0.25);
-    border: 1px solid rgba(0, 102, 204, 0.3);
-    box-shadow: 0 4px 15px rgba(0, 102, 204, 0.15);
-    color: var(--blue-light);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    background: rgba(247, 180, 50, 0.75);
+    border: 1px solid rgba(247, 180, 50, 0.5);
+    box-shadow: 0 4px 15px rgba(247, 180, 50, 0.15);
+    color: #000000;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.2);
   }
   
   .btn-glass-primary:hover {
-    background: rgba(0, 102, 204, 0.35);
-    box-shadow: 0 6px 20px rgba(0, 102, 204, 0.25);
+    background: rgba(247, 180, 50, 0.85);
+    box-shadow: 0 6px 20px rgba(247, 180, 50, 0.25);
   }
 
-  .btn-glass-orange {
+  .btn-glass-yellow {
     @apply btn-glass;
-    background: rgba(255, 107, 0, 0.25);
-    border: 1px solid rgba(255, 107, 0, 0.3);
-    box-shadow: 0 4px 15px rgba(255, 107, 0, 0.15);
-    color: var(--orange-light);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    background: rgba(247, 180, 50, 0.75);
+    border: 1px solid rgba(247, 180, 50, 0.5);
+    box-shadow: 0 4px 15px rgba(247, 180, 50, 0.15);
+    color: #000000;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.2);
   }
   
-  .btn-glass-orange:hover {
-    background: rgba(255, 107, 0, 0.35);
-    box-shadow: 0 6px 20px rgba(255, 107, 0, 0.25);
+  .btn-glass-yellow:hover {
+    background: rgba(247, 180, 50, 0.85);
+    box-shadow: 0 6px 20px rgba(247, 180, 50, 0.25);
   }
   
   /* Header com efeito glassmórfico */
   .header-glass {
     @apply glass-card;
-    background: rgba(0, 30, 60, 0.75);
+    background: rgba(247, 180, 50, 0.85);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(247, 180, 50, 0.5);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
   }
   
   /* Estilos de status */
   .status-normal {
-    @apply bg-green-500 bg-opacity-20 text-green-300 border border-green-400 border-opacity-30;
+    @apply bg-green-500 bg-opacity-20 text-green-700 border border-green-400 border-opacity-30;
   }
   
   .status-alert {
-    @apply bg-orange-500 bg-opacity-20 text-orange-300 border border-orange-400 border-opacity-30;
+    @apply bg-orange-500 bg-opacity-20 text-orange-700 border border-orange-400 border-opacity-30;
   }
   
   .status-critical {
-    @apply bg-red-500 bg-opacity-20 text-red-300 border border-red-400 border-opacity-30;
+    @apply bg-red-500 bg-opacity-20 text-red-700 border border-red-400 border-opacity-30;
   }
   
   /* Elemento com borda brilhante */
-  .blue-glow-border {
-    border: 1px solid rgba(0, 102, 204, 0.3);
-    box-shadow: 0 0 10px rgba(0, 102, 204, 0.3);
+  .yellow-glow-border {
+    border: 1px solid rgba(247, 180, 50, 0.5);
+    box-shadow: 0 0 10px rgba(247, 180, 50, 0.3);
   }
   
-  .orange-glow-border {
-    border: 1px solid rgba(255, 107, 0, 0.3);
-    box-shadow: 0 0 10px rgba(255, 107, 0, 0.3);
+  .avizo-glow-border {
+    border: 1px solid rgba(247, 180, 50, 0.5);
+    box-shadow: 0 0 10px rgba(247, 180, 50, 0.3);
   }
 }

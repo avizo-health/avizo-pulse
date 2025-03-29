@@ -11,9 +11,9 @@
     /* Cores principais do avizoPulse */
     --avizo-primary: #f7b432;
     --avizo-secondary: #e0a012;
-    --avizo-background: #B4B35D;
-    --avizo-dark: #98974C;
-    --avizo-light: #D5D588;
+    --avizo-background: #344054;  /* Nova cor de fundo mais escura */
+    --avizo-dark: #1D2939;
+    --avizo-light: #475467;
     
     /* Cores de acento/destaque */
     --avizo-accent: #f7b432;
@@ -27,7 +27,7 @@
     --blood-pressure-color: #5C6BC0;
     
     /* Gradientes e backgrounds */
-    --bg-gradient: #B4B35D;
+    --bg-gradient: #344054;
     --avizo-gradient: linear-gradient(135deg, var(--avizo-primary) 0%, var(--avizo-secondary) 100%);
     --yellow-gradient: linear-gradient(135deg, var(--avizo-accent) 0%, #FFB100 100%);
     
@@ -43,7 +43,7 @@
     @apply font-sans antialiased text-foreground;
     background: var(--bg-gradient);
     background-attachment: fixed;
-    color: #333333;
+    color: #FFFFFF;
     min-height: 100vh;
     position: relative;
     font-weight: 500;
@@ -65,16 +65,17 @@
 @layer components {
   .glass-card {
     @apply rounded-xl border border-solid border-opacity-30 transition-all;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(71, 84, 103, 0.5);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-color: rgba(247, 180, 50, 0.5);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    color: #FFFFFF;
   }
   
   .glass-card:hover {
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+    background: rgba(71, 84, 103, 0.6);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.3);
     transform: translateY(-2px);
   }
   
@@ -122,12 +123,13 @@
   .primary-parameter-card {
     @apply glass-card transition-all duration-300;
     border-left: 6px solid var(--avizo-primary);
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    background: rgba(52, 64, 84, 0.7);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
   }
   
   .primary-parameter-card:hover {
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 15px rgba(247, 180, 50, 0.3);
+    background: rgba(52, 64, 84, 0.8);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 15px rgba(247, 180, 50, 0.3);
   }
 
   .primary-parameter-card.glucose {
@@ -151,28 +153,29 @@
   }
 
   .bottom-nav {
-    @apply glass-card border-t-2 border-opacity-40;
-    background: rgba(255, 255, 255, 0.95);
+    @apply border-t-2 border-opacity-40;
+    background: rgba(29, 41, 57, 0.9);
     backdrop-filter: blur(12px);
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
     border-top-color: var(--avizo-primary);
-    color: #333333;
+    color: #FFFFFF;
     font-weight: 500;
   }
   
   /* Botões com efeito glassmórfico */
   .btn-glass {
-    @apply glass-card px-4 py-2 font-medium transition-all;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    color: #333333;
+    @apply px-4 py-2 font-medium transition-all rounded-xl;
+    background: rgba(71, 84, 103, 0.7);
+    border: 1px solid rgba(247, 180, 50, 0.5);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    color: #FFFFFF;
     font-weight: 600;
   }
   
   .btn-glass:hover {
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    background: rgba(71, 84, 103, 0.8);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    border-color: rgba(247, 180, 50, 0.7);
   }
   
   .btn-glass-primary {
@@ -205,26 +208,25 @@
   
   /* Header com efeito glassmórfico */
   .header-glass {
-    @apply glass-card;
-    background: rgba(247, 180, 50, 0.9);
+    background: rgba(29, 41, 57, 0.9);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid rgba(247, 180, 50, 0.6);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    color: #000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    color: #FFFFFF;
     font-weight: 600;
   }
   
   /* Estilos de status */
   .status-normal {
-    @apply bg-green-500 bg-opacity-20 text-green-800 border border-green-500 border-opacity-40 font-medium;
+    @apply bg-green-500 bg-opacity-20 text-green-100 border border-green-500 border-opacity-40 font-medium;
   }
   
   .status-alert {
-    @apply bg-orange-500 bg-opacity-20 text-orange-800 border border-orange-500 border-opacity-40 font-medium;
+    @apply bg-orange-500 bg-opacity-20 text-orange-100 border border-orange-500 border-opacity-40 font-medium;
   }
   
   .status-critical {
-    @apply bg-red-500 bg-opacity-20 text-red-800 border border-red-500 border-opacity-40 font-medium;
+    @apply bg-red-500 bg-opacity-20 text-red-100 border border-red-500 border-opacity-40 font-medium;
   }
   
   /* Elemento com borda brilhante */

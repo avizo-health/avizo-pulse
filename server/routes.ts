@@ -65,13 +65,14 @@ function generateRandomData() {
   const systolicDefault = 120;
   const diastolicDefault = 80;
   
-  // Random variations
-  const glucoseVariation = (Math.random() * 4) - 2; // -2 to 2
-  const heartRateVariation = Math.floor((Math.random() * 6) - 3); // -3 to 3
-  const oxygenVariation = Math.floor((Math.random() * 2) - 1); // -1 to 1
-  const temperatureVariation = ((Math.random() * 0.4) - 0.2).toFixed(1); // -0.2 to 0.2
-  const systolicVariation = Math.floor((Math.random() * 10) - 5); // -5 to 5
-  const diastolicVariation = Math.floor((Math.random() * 8) - 4); // -4 to 4
+  // Random variations com maior amplitude para gerar mais alertas de triagem
+  // Aumentando a chance de valores anormais
+  const glucoseVariation = (Math.random() * 80) - 40; // -40 a 40
+  const heartRateVariation = Math.floor((Math.random() * 50) - 20); // -20 a 30
+  const oxygenVariation = Math.floor((Math.random() * 10) - 8); // -8 a 2
+  const temperatureVariation = ((Math.random() * 2) - 1).toFixed(1); // -1 a 1
+  const systolicVariation = Math.floor((Math.random() * 50) - 20); // -20 a 30
+  const diastolicVariation = Math.floor((Math.random() * 30) - 10); // -10 a 20
   
   // Calculate current values
   const glucose = Math.max(50, Math.min(300, glucoseDefault + parseFloat(glucoseVariation.toString())));
@@ -190,6 +191,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         // Store reading in memory storage
         storage.createReading(adjustedData).catch(err => console.error('Error storing reading:', err));
+        
+        // Se houver alertas de triagem, envie-os para os clientes
+        if (data.triage_alerts && data.triage_alerts.length > 0) {
+          console.log('Alertas de triagem detectados:', data.triage_alerts.length);
+          
+          // Broadcast dos alertas de triagem para todos os clientes conectados
+          broadcastTriageAlerts(wss, data.triage_alerts);
+          
+          // Cada alerta crítico ou alto cria um alerta no armazenamento
+          data.triage_alerts.forEach(alert => {
+            if (alert.priority === 'high' || alert.priority === 'critical') {
+              storage.createAlert({
+                parameter: alert.title,
+                value: 1,
+                status: alert.priority === 'critical' ? 'high' : 'low',
+                is_read: false
+              }).catch(err => console.error('Erro ao criar alerta de triagem:', err));
+            }
+          });
+        }
         
         // If a fall is detected, broadcast an alert
         if (data.fall_detected) {

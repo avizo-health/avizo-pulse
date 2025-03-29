@@ -27,18 +27,20 @@ export default function ConnectionStatus() {
   }
   
   // Determine which color class to use based on connection status
-  let colorClass = 'bg-blue-50 text-info';
+  let bgClass = 'bg-white/10';
+  let textClass = 'text-white';
+  let iconClass = 'text-yellow-300';
   
   if (localStatus.status === 'disconnected') {
-    colorClass = 'bg-red-50 text-critical';
+    iconClass = 'text-red-400';
   } else if (localStatus.status === 'scanning') {
-    colorClass = 'bg-orange-50 text-alert';
+    iconClass = 'text-orange-300';
   }
   
   return (
-    <div className={`${colorClass} rounded-lg p-3 mb-4 flex items-center text-sm`}>
-      <span className="material-icons mr-2">{localStatus.icon}</span>
-      <p>{localStatus.message}</p>
+    <div className={`${bgClass} glass-card backdrop-blur-sm rounded-lg p-3 mb-4 flex items-center text-sm border border-white/10`}>
+      <span className={`material-icons mr-2 ${iconClass}`}>{localStatus.icon}</span>
+      <p className={textClass}>{localStatus.message}</p>
     </div>
   );
 }

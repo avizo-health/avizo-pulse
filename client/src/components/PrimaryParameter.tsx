@@ -16,6 +16,7 @@ import {
 } from 'recharts';
 import { useData } from '@/context/DataContext';
 import { useWebSocket } from '@/lib/websocket';
+import ECGInterpreter from './ECGInterpreter';
 
 interface PrimaryParameterProps {
   parameter: HealthParameter;
@@ -329,6 +330,8 @@ const PrimaryParameter: React.FC<PrimaryParameterProps> = ({ parameter }) => {
       {/* Chart */}
       {parameter.id === 'bloodPressure' ? (
         <BloodPressureChart parameter={parameter} />
+      ) : parameter.id === 'heartRate' ? (
+        <ECGInterpreter heartRate={parameter.value || 75} />
       ) : (
         <div className="chart-container mt-5 bg-white/5 rounded-lg p-3 border border-white/10 backdrop-blur-sm">
           <ResponsiveContainer width="100%" height={120}>
@@ -406,6 +409,21 @@ const PrimaryParameter: React.FC<PrimaryParameterProps> = ({ parameter }) => {
           <div className="flex items-center">
             <span className="w-2.5 h-2.5 rounded-full bg-yellow-400 mr-1.5"></span>
             <span className="text-white/70">Pressão de Pulso</span>
+          </div>
+        </div>
+      ) : parameter.id === 'heartRate' ? (
+        <div className="flex justify-between text-xs mt-3 bg-black/10 p-2 rounded-md border border-white/5">
+          <div className="flex items-center">
+            <span className="w-2.5 h-2.5 rounded-full bg-blue-500 mr-1.5"></span>
+            <span className="text-white/70">Bradicardia: &lt;60 bpm</span>
+          </div>
+          <div className="flex items-center">
+            <span className="w-2.5 h-2.5 rounded-full bg-green-500 mr-1.5"></span>
+            <span className="text-white/70">Normal: 60-100 bpm</span>
+          </div>
+          <div className="flex items-center">
+            <span className="w-2.5 h-2.5 rounded-full bg-yellow-400 mr-1.5"></span>
+            <span className="text-white/70">Taquicardia: &gt;100 bpm</span>
           </div>
         </div>
       ) : (

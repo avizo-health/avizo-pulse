@@ -114,7 +114,7 @@ const Home: React.FC = () => {
         
         {/* Motion and Position Monitoring */}
         <div className="glass-card p-5 mb-6 backdrop-blur-md">
-          <h2 className="font-bold text-lg mb-3 text-white flex items-center justify-start">
+          <h2 className="font-bold text-lg mb-3 text-white flex items-center justify-center">
             <span className="material-icons text-yellow-300 mr-2">direction_walk</span>
             <span>Monitoramento de Movimento</span>
           </h2>
@@ -123,7 +123,7 @@ const Home: React.FC = () => {
         
         {/* Daily Summary */}
         <div className="glass-card p-5 mb-6 backdrop-blur-md">
-          <h2 className="font-bold text-lg mb-3 text-white flex items-center justify-start">
+          <h2 className="font-bold text-lg mb-3 text-white flex items-center justify-center">
             <span className="material-icons text-yellow-300 mr-2">summarize</span>
             <span>Resumo Diário</span>
           </h2>

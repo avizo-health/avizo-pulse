@@ -242,11 +242,15 @@
 
   /* Estilo para títulos de seções centralizados */
   .section-title-centered {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    display: block !important;
     text-align: center !important;
     width: 100% !important;
     margin: 0 auto !important;
+    position: relative !important;
+  }
+  
+  .section-title-centered > * {
+    display: inline-block !important;
+    vertical-align: middle !important;
   }
 }

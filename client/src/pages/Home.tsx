@@ -92,12 +92,10 @@ const Home: React.FC = () => {
         
         {/* Secondary Parameters Grid */}
         <div className="glass-card p-5 mb-6 backdrop-blur-md">
-          <div className="flex justify-center items-center w-full mb-3">
-            <h2 className="font-bold text-lg text-white flex items-center">
-              <span className="material-icons text-yellow-300 mr-2">monitor_heart</span>
-              <span>Outros Parâmetros</span>
-            </h2>
-          </div>
+          <h2 className="font-bold text-lg text-white mb-3 section-title-centered">
+            <span className="material-icons text-yellow-300 mr-2">monitor_heart</span>
+            <span>Outros Parâmetros</span>
+          </h2>
           <div className="grid grid-cols-2 gap-3">
             {secondaryParameters.map(param => (
               <ParameterCard 
@@ -116,23 +114,19 @@ const Home: React.FC = () => {
         
         {/* Motion and Position Monitoring */}
         <div className="glass-card p-5 mb-6 backdrop-blur-md">
-          <div className="flex justify-center items-center w-full mb-3">
-            <h2 className="font-bold text-lg text-white flex items-center">
-              <span className="material-icons text-yellow-300 mr-2">direction_walk</span>
-              <span>Monitoramento de Movimento</span>
-            </h2>
-          </div>
+          <h2 className="font-bold text-lg text-white mb-3 section-title-centered">
+            <span className="material-icons text-yellow-300 mr-2">direction_walk</span>
+            <span>Monitoramento de Movimento</span>
+          </h2>
           <MotionDisplay />
         </div>
         
         {/* Daily Summary */}
         <div className="glass-card p-5 mb-6 backdrop-blur-md">
-          <div className="flex justify-center items-center w-full mb-3">
-            <h2 className="font-bold text-lg text-white flex items-center">
-              <span className="material-icons text-yellow-300 mr-2">summarize</span>
-              <span>Resumo Diário</span>
-            </h2>
-          </div>
+          <h2 className="font-bold text-lg text-white mb-3 section-title-centered">
+            <span className="material-icons text-yellow-300 mr-2">summarize</span>
+            <span>Resumo Diário</span>
+          </h2>
           <DailySummary />
         </div>
         

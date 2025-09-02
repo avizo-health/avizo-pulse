@@ -156,7 +156,7 @@ export function MotionDisplay() {
       {/* Postura Corporal Card */}
       <div className="bg-white/5 rounded-lg p-4 border border-white/10 backdrop-blur-sm">
         <div className="flex items-center justify-center mb-3">
-          <h3 className="font-semibold text-white flex items-center">
+          <h3 className="font-semibold text-white flex items-center whitespace-nowrap">
             <Activity className="mr-2 h-4 w-4 text-yellow-300" />
             Postura Corporal
           </h3>

@@ -8,6 +8,10 @@ avizo Pulse is a comprehensive real-time health monitoring application that disp
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes
+
+- **Título Alignment Fix (Sept 2, 2025)**: Corrigido problema de alinhamento dos títulos das seções usando text-center simples no lugar de flexbox/grid que estava causando conflitos. Aplicado whitespace-nowrap no título "Postura Corporal" para manter em uma linha. Todos os títulos agora estão centralizados corretamente sem distorções no layout.
+
 ## System Architecture
 
 ### Frontend Architecture

@@ -1,5 +1,4 @@
 import { useData } from "@/context/DataContext";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Activity, Box, ArrowUp, ArrowRight, BarChart3 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { BodyPosition } from "@/lib/types";
@@ -153,106 +152,103 @@ export function MotionDisplay() {
   };
   
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-lg flex items-center">
-            <Activity className="mr-2 h-5 w-5" />
+    <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
+      {/* Postura Corporal Card */}
+      <div className="bg-white/5 rounded-lg p-4 border border-white/10 backdrop-blur-sm">
+        <div className="flex items-center justify-center mb-3">
+          <h3 className="font-semibold text-white flex items-center">
+            <Activity className="mr-2 h-4 w-4 text-yellow-300" />
             Postura Corporal
-          </CardTitle>
-          <CardDescription>
-            Posição determinada pelo acelerômetro
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center">
-              {getBodyPositionIcon()}
-              <div className="ml-3">
-                <p className="font-medium text-lg">{motionData.bodyPosition}</p>
-                <p className="text-sm text-muted-foreground">
-                  Ângulo: {motionData.angle}° 
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div className="space-y-2">
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium flex items-center">
-                <ArrowUp className="h-4 w-4 mr-1" /> Eixo Y:
-              </span>
-              <span className={`text-sm ${getIntensityClass(motionData.acceleration.y)}`}>
-                {motionData.acceleration.y} g
-              </span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium flex items-center">
-                <ArrowRight className="h-4 w-4 mr-1" /> Eixo X:
-              </span>
-              <span className={`text-sm ${getIntensityClass(motionData.acceleration.x)}`}>
-                {motionData.acceleration.x} g
-              </span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium">Eixo Z:</span>
-              <span className={`text-sm ${getIntensityClass(motionData.acceleration.z)}`}>
-                {motionData.acceleration.z} g
-              </span>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-      
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-lg flex items-center">
-            <BarChart3 className="mr-2 h-5 w-5" />
-            Movimento
-          </CardTitle>
-          <CardDescription>
-            Dados do giroscópio (graus/segundo)
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <p className="font-medium">Intensidade Total</p>
-              <p className={`text-lg font-bold ${
-                motionData.gyroscope.total < 5 ? "text-green-500" :
-                motionData.gyroscope.total < 10 ? "text-yellow-500" : 
-                "text-red-500"
-              }`}>
-                {motionData.gyroscope.total.toFixed(1)}°/s
+          </h3>
+        </div>
+        <div className="text-center mb-3">
+          <p className="text-xs text-white/60 mb-2">Posição determinada pelo acelerômetro</p>
+        </div>
+        
+        <div className="flex items-center justify-center mb-4">
+          <div className="flex items-center">
+            {getBodyPositionIcon()}
+            <div className="ml-3 text-center">
+              <p className="font-medium text-lg text-white">{motionData.bodyPosition}</p>
+              <p className="text-sm text-white/70">
+                Ângulo: {motionData.angle}° 
               </p>
             </div>
-            <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-              <Activity className="h-6 w-6 text-primary" />
-            </div>
           </div>
-          
-          <div className="space-y-2">
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium">Rotação X:</span>
-              <span className={`text-sm ${getIntensityClass(motionData.gyroscope.x, false)}`}>
-                {motionData.gyroscope.x} °/s
-              </span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium">Rotação Y:</span>
-              <span className={`text-sm ${getIntensityClass(motionData.gyroscope.y, false)}`}>
-                {motionData.gyroscope.y} °/s
-              </span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium">Rotação Z:</span>
-              <span className={`text-sm ${getIntensityClass(motionData.gyroscope.z, false)}`}>
-                {motionData.gyroscope.z} °/s
-              </span>
-            </div>
+        </div>
+        
+        <div className="space-y-2">
+          <div className="flex justify-between items-center">
+            <span className="text-sm font-medium text-white/80 flex items-center">
+              <ArrowUp className="h-4 w-4 mr-1" /> Eixo Y:
+            </span>
+            <span className={`text-sm font-semibold ${getIntensityClass(motionData.acceleration.y)}`}>
+              {motionData.acceleration.y} g
+            </span>
           </div>
-        </CardContent>
-      </Card>
+          <div className="flex justify-between items-center">
+            <span className="text-sm font-medium text-white/80 flex items-center">
+              <ArrowRight className="h-4 w-4 mr-1" /> Eixo X:
+            </span>
+            <span className={`text-sm font-semibold ${getIntensityClass(motionData.acceleration.x)}`}>
+              {motionData.acceleration.x} g
+            </span>
+          </div>
+          <div className="flex justify-between items-center">
+            <span className="text-sm font-medium text-white/80">Eixo Z:</span>
+            <span className={`text-sm font-semibold ${getIntensityClass(motionData.acceleration.z)}`}>
+              {motionData.acceleration.z} g
+            </span>
+          </div>
+        </div>
+      </div>
+      
+      {/* Movimento Card */}
+      <div className="bg-white/5 rounded-lg p-4 border border-white/10 backdrop-blur-sm">
+        <div className="flex items-center justify-center mb-3">
+          <h3 className="font-semibold text-white flex items-center">
+            <BarChart3 className="mr-2 h-4 w-4 text-yellow-300" />
+            Movimento
+          </h3>
+        </div>
+        <div className="text-center mb-3">
+          <p className="text-xs text-white/60 mb-2">Dados do giroscópio (graus/segundo)</p>
+        </div>
+        
+        <div className="flex items-center justify-center mb-4">
+          <div className="text-center">
+            <p className="font-medium text-white/80 mb-1">Intensidade Total</p>
+            <p className={`text-xl font-bold ${
+              motionData.gyroscope.total < 5 ? "text-green-500" :
+              motionData.gyroscope.total < 10 ? "text-yellow-500" : 
+              "text-red-500"
+            }`}>
+              {motionData.gyroscope.total.toFixed(1)}°/s
+            </p>
+          </div>
+        </div>
+        
+        <div className="space-y-2">
+          <div className="flex justify-between items-center">
+            <span className="text-sm font-medium text-white/80">Rotação X:</span>
+            <span className={`text-sm font-semibold ${getIntensityClass(motionData.gyroscope.x, false)}`}>
+              {motionData.gyroscope.x} °/s
+            </span>
+          </div>
+          <div className="flex justify-between items-center">
+            <span className="text-sm font-medium text-white/80">Rotação Y:</span>
+            <span className={`text-sm font-semibold ${getIntensityClass(motionData.gyroscope.y, false)}`}>
+              {motionData.gyroscope.y} °/s
+            </span>
+          </div>
+          <div className="flex justify-between items-center">
+            <span className="text-sm font-medium text-white/80">Rotação Z:</span>
+            <span className={`text-sm font-semibold ${getIntensityClass(motionData.gyroscope.z, false)}`}>
+              {motionData.gyroscope.z} °/s
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

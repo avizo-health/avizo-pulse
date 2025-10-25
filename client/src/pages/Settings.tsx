@@ -5,9 +5,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { DEFAULT_SETTINGS } from '@/lib/constants';
+import { useAuth } from '@/context/AuthContext';
+import { useLocation } from 'wouter';
+import { LogOut } from 'lucide-react';
 
 const Settings: React.FC = () => {
   const [settings, setSettings] = React.useState(DEFAULT_SETTINGS);
+  const { logout, user } = useAuth();
+  const [, setLocation] = useLocation();
   
   const handleChange = (path: string, value: number) => {
     const newSettings = { ...settings };
@@ -28,14 +33,28 @@ const Settings: React.FC = () => {
           <CardTitle className="text-base">Perfil</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex items-center">
-            <div className="w-12 h-12 rounded-full bg-primary text-secondary flex items-center justify-center mr-4 text-xl font-bold">
-              U
+          <div className="flex items-center justify-between">
+            <div className="flex items-center">
+              <div className="w-12 h-12 rounded-full bg-primary text-secondary flex items-center justify-center mr-4 text-xl font-bold">
+                {user?.name?.charAt(0).toUpperCase() || user?.username.charAt(0).toUpperCase() || 'U'}
+              </div>
+              <div>
+                <div className="font-medium">{user?.name || user?.username || 'Usuário'}</div>
+                <div className="text-sm text-gray-500">{user?.email || 'Sem email'}</div>
+              </div>
             </div>
-            <div>
-              <div className="font-medium">Usuário Demo</div>
-              <div className="text-sm text-gray-500">usuario@demo.com</div>
-            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                logout();
+                setLocation('/login');
+              }}
+              data-testid="button-logout"
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              Sair
+            </Button>
           </div>
           <Separator />
           

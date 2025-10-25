@@ -53,8 +53,11 @@ export class MemStorage implements IStorage {
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = this.currentId++;
     const user: User = { 
-      ...insertUser, 
       id, 
+      username: insertUser.username,
+      password: insertUser.password,
+      name: insertUser.name ?? null,
+      email: insertUser.email ?? null,
       created_at: new Date() 
     };
     this.users.set(id, user);
@@ -122,11 +125,11 @@ export class MemStorage implements IStorage {
     const id = this.alerts.length + 1;
     const newAlert: Alert = {
       id,
-      user_id: alert.user_id,
+      user_id: alert.user_id ?? null,
       parameter: alert.parameter,
       value: alert.value,
       status: alert.status,
-      is_read: alert.is_read || false,
+      is_read: alert.is_read ?? false,
       created_at: new Date()
     };
     

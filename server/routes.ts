@@ -3,6 +3,8 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { WebSocketServer } from "ws";
 import { WebSocket } from "ws";
+import { insertUserSchema } from "@shared/schema";
+import bcrypt from "bcryptjs";
 
 import { BodyPosition } from "../client/src/lib/types";
 import { patientTriage } from "./triage";
@@ -159,6 +161,59 @@ function generateRandomData() {
 export async function registerRoutes(app: Express): Promise<Server> {
   // Create HTTP server
   const httpServer = createServer(app);
+  
+  // Authentication endpoints
+  app.post('/api/register', async (req, res) => {
+    try {
+      const userData = insertUserSchema.parse(req.body);
+      
+      const existingUser = await storage.getUserByUsername(userData.username);
+      if (existingUser) {
+        return res.status(400).json({ message: 'Usuário já existe' });
+      }
+      
+      const hashedPassword = await bcrypt.hash(userData.password, 10);
+      const user = await storage.createUser({
+        ...userData,
+        password: hashedPassword
+      });
+      
+      res.json({ 
+        message: 'Usuário criado com sucesso',
+        user: { id: user.id, username: user.username, name: user.name, email: user.email }
+      });
+    } catch (error) {
+      res.status(400).json({ message: 'Dados inválidos' });
+    }
+  });
+  
+  app.post('/api/login', async (req, res) => {
+    try {
+      const { username, password } = req.body;
+      
+      if (!username || !password) {
+        return res.status(400).json({ message: 'Usuário e senha são obrigatórios' });
+      }
+      
+      const user = await storage.getUserByUsername(username);
+      if (!user) {
+        return res.status(401).json({ message: 'Usuário ou senha incorretos' });
+      }
+      
+      const isValidPassword = await bcrypt.compare(password, user.password);
+      if (!isValidPassword) {
+        return res.status(401).json({ message: 'Usuário ou senha incorretos' });
+      }
+      
+      res.json({ 
+        message: 'Login realizado com sucesso',
+        user: { id: user.id, username: user.username, name: user.name, email: user.email }
+      });
+    } catch (error) {
+      res.status(500).json({ message: 'Erro ao fazer login' });
+    }
+  });
+  
   
   // Create WebSocket server
   const wss = new WebSocketServer({ server: httpServer, path: '/ws' });

@@ -36,7 +36,7 @@ function Router() {
           <Route component={NotFound} />
         </Switch>
       </div>
-      <BottomNavigation currentRoute={currentRoute} />
+      <BottomNavigation currentRoute={currentRoute} setCurrentRoute={setCurrentRoute} />
     </div>
   );
 }
